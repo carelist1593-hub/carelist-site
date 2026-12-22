@@ -968,6 +968,26 @@
       font-size: 1.02rem;
     }
 
+    .calc-result-price.range {
+      font-size: 1.08rem;
+    }
+
+    .calc-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .case-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
     /* Care Items Grid */
     .items-grid {
       display: grid;
@@ -1706,7 +1726,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">케어리스트 가격표</h2>
-          <p class="section-sub">사이즈와 케어 방식(건식·습식)별 정찰 안내입니다. 카페트·의자는 숨고에서 실제로 거래된 사례 금액을 기준으로 안내드립니다.</p>
+          <p class="section-sub">사이즈와 케어 방식(건식·습식)별 정찰 안내입니다. 카페트는 숨고에서 실제로 거래된 사례 금액을, 의자는 케어리스트 기준 가격을 기준으로 안내드립니다.</p>
         </div>
 
         <div class="price-tabs" role="tablist" aria-label="품목별 가격표">
@@ -1730,13 +1750,15 @@
         </div>
 
         <p class="price-note">
-          · 카페트·의자 금액은 케어리스트가 <strong>숨고 프로필에 공개된 실제 거래 사례</strong>의 결제 금액을 기준으로 안내드립니다. 원단·규격·수량·오염도에 따라 달라질 수 있어, 정확한 금액은 오염 부위 사진을 보내주시면 상담 후 안내해 드립니다.<br />
+          · 카페트 금액은 케어리스트가 <strong>숨고 프로필에 공개된 실제 거래 사례</strong>의 결제 금액을 기준으로 안내드립니다. 원단·규격·수량·오염도에 따라 달라질 수 있어, 정확한 금액은 오염 부위 사진을 보내주시면 상담 후 안내해 드립니다.<br />
+          · 의자 금액은 <strong>작은 패브릭 의자 1개 20,000원</strong>(얼룩 정도에 따라 20,000~50,000원까지 변동), <strong>작은 패브릭 의자 4개 80,000원</strong>, <strong>게이밍 의자 1대 50,000원</strong>을 기준으로 안내드립니다.<br />
           · 카페트는 댁에서 수거해 작업장에서 세척·건조·살균 후 다시 배송해 드립니다. 매트리스·소파 외 품목(차량 시트, 사무실·상업공간 등)도 사진 상담 후 별도 견적입니다.
         </p>
 
         <details class="case-details">
           <summary>숨고 실제 거래 사례 금액 전체 보기</summary>
           <div class="case-body">
+            <p class="case-note">아래 금액은 케어리스트가 숨고에서 실제로 거래한 과거 결제 내역입니다. 현재 의자 가격표(작은 패브릭 의자 1개 20,000원~ · 게이밍 의자 1대 50,000원)와는 다를 수 있습니다.</p>
             <div class="case-group">
               <h4>소파</h4>
               <ul>
@@ -1800,6 +1822,7 @@
             <span class="calc-result-price" id="calcPrice">50,000원</span>
           </div>
         </div>
+        <p class="calc-note">의자 금액은 얼룩 정도에 따라 달라질 수 있습니다. 작은 패브릭 의자는 1개 20,000원~50,000원(4개 80,000원~), 게이밍 의자는 1대 50,000원 기준입니다.</p>
       </div>
     </section>
 
@@ -1860,11 +1883,11 @@
             </div>
             <div class="item-body">
               <h3 class="item-title">패브릭 의자</h3>
-              <p class="item-desc">식탁 의자, 사무용 의자, 메쉬 게이밍 의자까지 — 섬유 구멍 속 각질과 생활 얼룩을 건식+습식으로 케어합니다.</p>
+              <p class="item-desc">식탁 의자, 사무용 의자, 메쉬 게이밍 의자까지 — 섬유 구멍 속 각질과 생활 얼룩을 건식+습식으로 케어합니다. 작은 패브릭 의자는 얼룩 정도에 따라 1개 20,000~50,000원, 게이밍 의자는 1대 50,000원입니다.</p>
               <div class="item-tags">
-                <span class="tag">1개 50,000원</span>
-                <span class="tag">4개 80,000원</span>
-                <span class="tag">게이밍 2대 80,000원</span>
+                <span class="tag">작은 패브릭 1개 20,000원~</span>
+                <span class="tag">작은 패브릭 4개 80,000원</span>
+                <span class="tag">게이밍 1대 50,000원</span>
               </div>
             </div>
           </article>
@@ -2289,7 +2312,7 @@
           ["권장 대상", "장기 미관리 · 이사 · 신혼·아기 가정"],
           ["작업 방식", "건식 딥클린 + 습식 세정 추출"],
           ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
-          ["비용 안내", "카페트 190×290 150,000원 / 의자 1개 50,000원~ · 품목·상태별 상담"]
+          ["비용 안내", "카페트 190×290 150,000원 / 작은 패브릭 의자 1개 20,000원~50,000원 · 게이밍 의자 1대 50,000원"]
         ]
       }
     };
@@ -2316,9 +2339,10 @@
         { size: "기타 규격", sub: "러그 · 소형~대형 · 사진 상담", custom: true }
       ],
       chair: [
-        { size: "패브릭 의자 1개", sub: "식탁·사무용", combo: 50000 },
-        { size: "패브릭 의자 4개", sub: "1개 기준 20,000원", combo: 80000 },
-        { size: "메쉬 게이밍 의자 2대", sub: "베이지·블랙", combo: 80000 },
+        { size: "작은 패브릭 의자 1개", sub: "얼룩 정도에 따라 20,000~50,000원", combo: 20000, comboMax: 50000 },
+        { size: "작은 패브릭 의자 4개", sub: "1개 기준 20,000원~", combo: 80000, from: true },
+        { size: "게이밍 의자 1대", sub: "메쉬 게이밍 · 건식+습식", combo: 50000 },
+        { size: "게이밍 의자 2대", sub: "1대 기준 50,000원", combo: 100000 },
         { size: "그 외 수량 · 특수 원단", sub: "사진 상담", custom: true }
       ]
     };
@@ -2338,9 +2362,10 @@
         { size: "기타 규격", sub: "러그 · 소형~대형", custom: true, cells: ["별도 견적", "사진 전송 후 상담"] }
       ],
       chair: [
-        { size: "패브릭 의자 1개", sub: "식탁 의자 · 사무용", cells: [50000, "건식 + 습식 케어"] },
-        { size: "패브릭 의자 4개", sub: "1개 기준 20,000원", cells: [80000, "건식 + 습식 케어"] },
-        { size: "메쉬 게이밍 의자 2대", sub: "베이지 · 블랙", cells: [80000, "건식 + 습식 케어"] },
+        { size: "작은 패브릭 의자 1개", sub: "식탁 의자 · 사무용", cells: ["20,000원~50,000원", "얼룩 정도에 따라 변동 · 건식 + 습식 케어"] },
+        { size: "작은 패브릭 의자 4개", sub: "1개 기준 20,000원~", cells: ["80,000원~", "1개 20,000원 기준 · 얼룩 정도에 따라 변동"] },
+        { size: "게이밍 의자 1대", sub: "메쉬 게이밍", cells: [50000, "건식 + 습식 케어"] },
+        { size: "게이밍 의자 2대", sub: "1대 기준 50,000원", cells: [100000, "건식 + 습식 케어"] },
         { size: "그 외 수량 · 특수 원단", sub: "사진 상담", custom: true, cells: ["별도 견적", "수량·원단 확인 후 안내"] }
       ]
     };
@@ -2425,13 +2450,22 @@
     function updateCalc() {
       const cat = calcCategory.value;
       const row = PRICES[cat][Number(calcSize.value)] || PRICES[cat][0];
+      calcPrice.classList.remove('custom', 'range');
       if (row.custom) {
         calcPrice.textContent = '별도 견적 · 상담';
         calcPrice.classList.add('custom');
         return;
       }
-      calcPrice.classList.remove('custom');
-      calcPrice.textContent = won(row[isComboCategory(cat) ? 'combo' : calcMethod.value]);
+      const val = row[isComboCategory(cat) ? 'combo' : calcMethod.value];
+      if (row.comboMax) {
+        calcPrice.textContent = `${won(val)}~${won(row.comboMax)}`;
+        calcPrice.classList.add('range');
+      } else if (row.from) {
+        calcPrice.textContent = `${won(val)}~`;
+        calcPrice.classList.add('range');
+      } else {
+        calcPrice.textContent = won(val);
+      }
     }
 
     calcCategory.addEventListener('change', populateSizes);
