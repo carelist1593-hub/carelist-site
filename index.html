@@ -4,15 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>케어리스트 — 광주 패브릭 가구 건식·습식 전문 케어</title>
+  <meta name="description" content="광주 전 지역 매트리스·패브릭 소파·카페트·의자 건식·습식 전문 케어. 숨고 평점 5.0(리뷰 11), 국가기술자격 4종 보유. 운영시간 07:00~22:00 (일요일 휴무). 실제 작업 사진과 가격표, Before/After, 현장 케어 스토리를 확인하세요." />
+  <meta name="theme-color" content="#0D8A78" />
+  <link rel="canonical" href="https://care-list.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="케어리스트 CARELIST" />
+  <meta property="og:title" content="케어리스트 — 광주 패브릭 가구 건식·습식 전문 케어" />
+  <meta property="og:description" content="매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어. 실제 작업 사진, 가격표, Before/After, 현장 케어 스토리." />
+  <meta property="og:url" content="https://care-list.com/" />
+  <meta property="og:image" content="https://care-list.com/hero.jpg" />
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
   <style>
     /*
-      Design Exploration (own-look.md):
-      1. A fresh mint-teal & white fabric-care studio aligned directly to Carelist's real logo (#0D8A78 / #19B59E) and sunlit home photography.
-      2. A sterile dark navy clinic dashboard.
-      3. A warm beige antique upholstery catalogue.
-
-      Chosen: 1. Fresh mint-teal & crisp daylight white fabric-care studio.
-      Matches Carelist's real logo, business card, and slogan ("당신의 가구를 새것처럼, 건강하게!").
+      Design (own-look.md):
+      A fresh mint-teal & crisp daylight white fabric-care studio aligned directly to Carelist's real logo (#0D8A78 / #19B59E)
+      and real, sunlit home photography from Carelist's own work sites.
       Ground: #F5F8F7. Ink: #14211E. Surface: #FFFFFF. Accent: #0D8A78 (deep brand teal-mint).
       Dark mode: #101716 ground, #EAF2F0 ink, #182220 surface, #47CCB8 accent.
     */
@@ -164,10 +170,11 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
+      gap: 16px;
+      font-size: 0.87rem;
       color: var(--ink-muted);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -177,6 +184,16 @@
     @media (min-width: 768px) {
       .nav-links {
         display: flex;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .brand-en {
+        display: none;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 0.82rem;
       }
     }
 
@@ -302,6 +319,69 @@
       backdrop-filter: blur(8px);
     }
 
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    @media (min-width: 820px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .trust-item {
+      background: var(--surface);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .trust-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+    }
+
+    .trust-num.small {
+      font-size: 1.16rem;
+    }
+
+    .trust-label {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .trust-foot {
+      padding: 12px 20px 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-align: center;
+      word-break: keep-all;
+      line-height: 1.7;
+    }
+
+    .trust-foot a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     /* Sections */
     section {
       padding: 56px 0;
@@ -321,7 +401,7 @@
 
     .section-head {
       margin-bottom: 26px;
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .section-title {
@@ -354,13 +434,13 @@
 
     .price-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: var(--surface);
       padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      max-width: 320px;
+      max-width: 480px;
       margin-bottom: 20px;
     }
 
@@ -374,6 +454,11 @@
       font-size: 0.94rem;
       cursor: pointer;
       transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .price-tab {
+      min-height: 42px;
+      font-size: 0.9rem;
     }
 
     .mode-tab[aria-selected="true"],
@@ -476,6 +561,218 @@
       text-align: right;
     }
 
+    /* Process photo tiles */
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 900px) {
+      .proc-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .proc-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .proc-tile img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .proc-tile figcaption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .proc-step {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(10, 26, 23, 0.72);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Standard flow list */
+    .flow-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      counter-reset: flow;
+    }
+
+    @media (min-width: 768px) {
+      .flow-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .flow-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .flow-num {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.5;
+      min-width: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flow-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .flow-desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+      line-height: 1.6;
+    }
+
+    /* Info cards (UV-C / Phytocide) */
+    .info-cards {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .info-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .info-summary {
+      margin-top: 8px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      word-break: keep-all;
+    }
+
+    .info-points {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-points li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.93rem;
+      word-break: keep-all;
+    }
+
+    /* Before / After gallery (masonry columns) */
+    .ba-grid {
+      columns: 2;
+      column-gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .ba-grid {
+        columns: 3;
+        column-gap: 18px;
+      }
+    }
+
+    .ba-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .ba-item {
+        margin-bottom: 18px;
+      }
+    }
+
+    .ba-item img {
+      width: 100%;
+      height: auto;
+    }
+
+    .ba-cap {
+      padding: 10px 14px 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .ba-cap strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
     /* Official Price Table */
     .price-card {
       background: var(--surface);
@@ -516,6 +813,10 @@
       border-bottom: 0;
     }
 
+    .price-table td:last-child {
+      font-weight: 600;
+    }
+
     .size-sub {
       display: block;
       font-size: 0.8rem;
@@ -527,6 +828,91 @@
       margin-top: 14px;
       font-size: 0.88rem;
       color: var(--ink-muted);
+      word-break: keep-all;
+      line-height: 1.7;
+    }
+
+    .price-note strong {
+      color: var(--ink);
+    }
+
+    /* Source cases details */
+    .case-details {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .case-details summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .case-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .case-details summary::after {
+      content: '+';
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .case-details[open] summary::after {
+      content: '−';
+    }
+
+    .case-body {
+      padding: 4px 16px 18px;
+      display: grid;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .case-group h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .case-group ul {
+      list-style: none;
+      display: grid;
+      gap: 3px;
+    }
+
+    .case-group li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .case-group li:last-child {
+      border-bottom: 0;
+    }
+
+    .case-group li b {
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Quick Calculator */
@@ -543,7 +929,7 @@
 
     @media (min-width: 768px) {
       .calc-bar {
-        grid-template-columns: 1fr 1fr 1fr 1.1fr;
+        grid-template-columns: 1fr 1.2fr 1fr 1.1fr;
         align-items: end;
       }
     }
@@ -570,6 +956,11 @@
       color: var(--accent);
       font-variant-numeric: tabular-nums;
       line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .calc-result-price.custom {
+      font-size: 1.02rem;
     }
 
     /* Care Items Grid */
@@ -587,7 +978,7 @@
 
     @media (min-width: 960px) {
       .items-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -648,6 +1039,169 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+    }
+
+    /* Field video */
+    .video-wrap {
+      display: grid;
+      gap: 24px;
+      justify-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .video-wrap {
+        grid-template-columns: 300px 1fr;
+        align-items: center;
+        gap: 40px;
+        justify-items: stretch;
+      }
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #0E1715;
+    }
+
+    .phone-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
+    .video-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .video-copy p {
+      margin-top: 10px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      word-break: keep-all;
+    }
+
+    .video-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    /* Stories */
+    .stories-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .stories-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .story-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .story-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .story-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.42;
+      word-break: keep-all;
+    }
+
+    .story-excerpt {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .story-more {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .story-more summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .story-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-more summary::after {
+      content: '＋';
+      font-size: 0.92rem;
+    }
+
+    .story-more[open] summary::after {
+      content: '－';
+    }
+
+    .story-full {
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+      padding-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .story-full p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+      line-height: 1.72;
+    }
+
+    .story-full p strong {
+      color: var(--ink);
     }
 
     /* Business Card & Contact */
@@ -798,6 +1352,10 @@
       border-color: var(--accent);
     }
 
+    .select:disabled {
+      opacity: 0.75;
+    }
+
     .textarea {
       min-height: 88px;
       resize: vertical;
@@ -816,58 +1374,11 @@
       display: block;
     }
 
-    /* Process */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 960px) {
-      .steps-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px 20px;
-    }
-
-    .step-num {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .step-title {
-      margin-top: 12px;
-      font-weight: 700;
-      font-size: 1.02rem;
-    }
-
-    .step-desc {
-      margin-top: 6px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      word-break: keep-all;
-    }
-
     /* FAQ */
     .faq-list {
       display: grid;
       gap: 10px;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .faq-item {
@@ -956,8 +1467,10 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#care-methods">건식·습식</a>
+        <a href="#process">케어 공정</a>
+        <a href="#gallery">Before/After</a>
         <a href="#pricing">가격표</a>
-        <a href="#items">케어 품목</a>
+        <a href="#stories">현장 이야기</a>
         <a href="#inquiry">예약·문의</a>
       </nav>
       <a href="tel:01056423554" class="btn btn-primary btn-sm">전화 문의</a>
@@ -966,14 +1479,14 @@
 
   <main id="top">
     <section class="hero" aria-label="케어리스트 메인">
-      <img src="hero.png" alt="햇살이 드는 깨끗한 거실 패브릭 소파와 러그" class="hero-img" />
+      <img src="hero.jpg" alt="케어리스트가 살균 케어를 마친 아이보리 L자형 패브릭 소파가 놓인 밝은 거실" class="hero-img" fetchpriority="high" />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
-        <span class="hero-badge">광주 전 지역 · 1인 대표 직접 방문 케어</span>
+        <span class="hero-badge">광주 전 지역 · 1인 대표 직접 방문 케어 · 07:00~22:00</span>
         <h1 class="hero-title">당신의 가구를<br />새것처럼, 건강하게!</h1>
         <p class="hero-desc">
-          매트리스 · 소파 · 카페트/매트 · 의자 건식·습식 전문 케어.<br />
-          박찬영 대표가 상담부터 시공까지 꼼꼼하게 직접 관리합니다.
+          매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어.<br />
+          박찬영 대표가 상담부터 시공·건조 안내까지 꼼꼼하게 직접 관리합니다.
         </p>
         <div class="hero-actions">
           <a href="#pricing" class="btn btn-primary">가격표 확인하기</a>
@@ -981,6 +1494,33 @@
         </div>
       </div>
     </section>
+
+    <div class="trust-strip" aria-label="케어리스트 신뢰 지표">
+      <div class="container" style="padding-left:0;padding-right:0;">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-num">5.0</div>
+            <div class="trust-label">숨고 평점 · 리뷰 11건</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num">12건</div>
+            <div class="trust-label">숨고 고용 (최근 1년 5건)</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num">4종</div>
+            <div class="trust-label">국가기술자격 보유</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num small">07:00~22:00</div>
+            <div class="trust-label">운영시간 · 일요일 휴무</div>
+          </div>
+        </div>
+        <p class="trust-foot">
+          숨고 리뷰 키워드 — 결과물 완성도가 높아요 9 · 응대가 친절해요 9 · 상담이 자세해요 7 · 가격 대비 만족스러워요 6<br />
+          <a href="https://www.soomgo.com/profile/users/11747616">숨고 프로필에서 실제 리뷰와 포트폴리오 보기 →</a>
+        </p>
+      </div>
+    </div>
 
     <section id="care-methods">
       <div class="container">
@@ -1006,21 +1546,158 @@
       </div>
     </section>
 
+    <section id="process" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">표준 9단계 케어 공정</h2>
+          <p class="section-sub">오염 진단부터 UV-C 살균, 건식·습식 추출, 피톤치드 연무, 자연 건조까지 — 매 현장마다 순서대로 꼼꼼하게 진행합니다.</p>
+        </div>
+
+        <div class="proc-grid">
+          <figure class="proc-tile">
+            <img src="process-uv.jpg" alt="UV-C 자외선 살균 램프로 매트리스 표면을 살균하는 모습" loading="lazy" decoding="async" />
+            <span class="proc-step">02</span>
+            <figcaption>UV-C 자외선 살균</figcaption>
+          </figure>
+          <figure class="proc-tile">
+            <img src="process-dry.jpg" alt="건식 청소 장비로 패브릭 표면의 미세먼지를 흡입하는 모습" loading="lazy" decoding="async" />
+            <span class="proc-step">03</span>
+            <figcaption>건식 딥클리닝</figcaption>
+          </figure>
+          <figure class="proc-tile">
+            <img src="process-wet.jpg" alt="고압 습식 추출 후 오수통에 모인 오염수" loading="lazy" decoding="async" />
+            <span class="proc-step">05</span>
+            <figcaption>고압 습식 추출 · 오수 확인</figcaption>
+          </figure>
+          <figure class="proc-tile">
+            <img src="process-fog.jpg" alt="소파 위로 피톤치드 미세 연무를 분사하는 모습" loading="lazy" decoding="async" />
+            <span class="proc-step">07</span>
+            <figcaption>피톤치드 연무 살균</figcaption>
+          </figure>
+          <figure class="proc-tile">
+            <img src="process-finish.jpg" alt="케어를 마친 소파 방석과 쿠션이 가지런히 놓인 모습" loading="lazy" decoding="async" />
+            <span class="proc-step">09</span>
+            <figcaption>살균·건조 후 마무리</figcaption>
+          </figure>
+        </div>
+
+        <ol class="flow-list">
+          <li>
+            <span class="flow-num">01</span>
+            <span><span class="flow-title">사전 상담 · 현장 진단</span><span class="flow-desc">오염 부위 사진을 보내주시면 상태를 먼저 확인하고, 방문 후 원단 특성과 오염 깊이를 정밀 진단합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">02</span>
+            <span><span class="flow-title">UV-C 자외선 살균 (선택)</span><span class="flow-desc">화학 약품 없이 UV-C 빛으로 유해 미생물의 DNA·RNA를 파괴해 증식을 차단합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">03</span>
+            <span><span class="flow-title">건식 딥클리닝</span><span class="flow-desc">진동·타격 흡입 장비로 섬유 속 미세먼지, 각질, 진드기 사체까지 제거합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">04</span>
+            <span><span class="flow-title">친환경 전용 약품 도포 · 불림</span><span class="flow-desc">원단 손상 없는 전용 세제를 도포해 생활 얼룩과 찌든 때를 분해합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">05</span>
+            <span><span class="flow-title">고압 습식 추출 (석션)</span><span class="flow-desc">고압으로 흡입해 오염수를 회수합니다. 통에 담긴 오수로 오염 제거를 직접 확인하실 수 있습니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">06</span>
+            <span><span class="flow-title">맑은 물 반복 헹굼</span><span class="flow-desc">세제 잔여물이 남지 않도록 깨끗한 물로 반복 헹굼하고 강력 흡입합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">07</span>
+            <span><span class="flow-title">피톤치드 연무</span><span class="flow-desc">미세 연무가 틈새와 섬유 속까지 침투해 냄새 원인 물질을 중화하고 항균·탈취합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">08</span>
+            <span><span class="flow-title">살균수 분무</span><span class="flow-desc">살균수 분무로 마무리 살균 소독을 더합니다.</span></span>
+          </li>
+          <li>
+            <span class="flow-num">09</span>
+            <span><span class="flow-title">자연 건조 (약 5시간)</span><span class="flow-desc">창문 환기·선풍기·제습기를 활용해 자연 건조합니다. 자연 건조는 섬유 손상을 최소화하는 방법입니다.</span></span>
+          </li>
+        </ol>
+
+        <div class="info-cards">
+          <article class="info-card">
+            <span class="info-kicker">UV-C STERILIZATION</span>
+            <h3>UV-C 자외선 살균</h3>
+            <p class="info-summary">화학 물질을 사용하지 않고 빛을 이용해 미생물을 불활성화하는 친환경 위생 관리 방식입니다.</p>
+            <ul class="info-points">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>UV-C가 박테리아·바이러스·곰팡이의 DNA와 RNA 구조를 파괴해 복제·번식을 원천 차단합니다.</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>약품 냄새와 화학 잔여물이 남지 않아 유아용품, 소파·매트리스 등 피부에 닿는 패브릭에도 안심하고 적용할 수 있습니다.</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>소파·매트리스 표면은 물론 손이 닿지 않는 틈새까지 넓게 적용합니다.</span></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-kicker">PHYTOCIDE FOGGING</span>
+            <h3>피톤치드 연무 살균·탈취</h3>
+            <p class="info-summary">액체를 단순 분무하는 방식과 달리, 연기처럼 퍼지는 미세 입자로 가구 틈새와 스펀지 속까지 고르게 침투합니다.</p>
+            <ul class="info-points">
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>묵은 땀 냄새, 반려동물 체취, 음식물 냄새를 향으로 덮는 대신 원인 물질을 중화·분해합니다.</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>편백나무 등에서 추출한 피톤치드 성분이 집먼지진드기, 세균, 곰팡이 포자의 번식을 억제하는 데 도움을 줍니다.</span></li>
+              <li><span class="check-dot" aria-hidden="true">✓</span><span>하얗게 피어오르는 연무가 좁은 틈새와 섬유 깊숙한 곳까지 퍼져, 작업 후에는 숲속처럼 은은한 자연 향이 남습니다.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Before / After 실제 작업 갤러리</h2>
+          <p class="section-sub">케어리스트가 직접 방문해 작업한 현장 사진입니다. 화려한 색감 보정 없이, 있는 그대로의 전/후 모습을 담았습니다.</p>
+        </div>
+
+        <div class="ba-grid">
+          <figure class="ba-item">
+            <img src="beforeafter-01.jpg" alt="브라운 패브릭 소파 좌방석 작업 전·후 비교 사진" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>브라운 패브릭 소파 좌방석</strong>생활 얼룩 제거 전/후</figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="beforeafter-02.jpg" alt="화이트 리클라이너 4인 소파 작업 전·후 비교 사진 (색감 보정 없음)" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>화이트 리클라이너 4인 소파</strong>색감 보정 없는 실제 색 그대로의 전/후</figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="beforeafter-03.jpg" alt="6인용 곡선 화이트 소파 거실 원경 작업 전·후 비교 사진" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>6인용 곡선 화이트 소파</strong>거실 원경 전/후 (강아지 털·토사물 오염 케어)</figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="beforeafter-04.jpg" alt="5년 사용한 핑크 패브릭 의자 작업 전·후 비교 사진" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>핑크 패브릭 의자</strong>5년 사용 얼룩 제거 · 색감 복원</figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="beforeafter-05.jpg" alt="매트리스 얼룩 3구간 Before/After 비교 사진" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>매트리스 얼룩 3구간</strong>토사물·생활 오염 Before / After</figcaption>
+          </figure>
+          <figure class="ba-item">
+            <img src="beforeafter-06.jpg" alt="블랙 메쉬 사무·게이밍 의자 작업 전·후 비교 사진" loading="lazy" decoding="async" />
+            <figcaption class="ba-cap"><strong>블랙 메쉬 사무·게이밍 의자</strong>구멍 속 먼지·각질까지 건식+습식 케어</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="pricing" class="section-alt">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">케어리스트 가격표</h2>
-          <p class="section-sub">사이즈와 케어 방식(건식·습식)별 정찰 안내입니다. 투명하게 확인하고 바로 문의하세요.</p>
+          <p class="section-sub">사이즈와 케어 방식(건식·습식)별 정찰 안내입니다. 카페트·의자는 숨고에서 실제로 거래된 사례 금액을 기준으로 안내드립니다.</p>
         </div>
 
         <div class="price-tabs" role="tablist" aria-label="품목별 가격표">
           <button class="price-tab" role="tab" aria-selected="true" data-ptab="mattress">매트리스</button>
           <button class="price-tab" role="tab" aria-selected="false" data-ptab="sofa">소파</button>
+          <button class="price-tab" role="tab" aria-selected="false" data-ptab="carpet">카페트</button>
+          <button class="price-tab" role="tab" aria-selected="false" data-ptab="chair">의자</button>
         </div>
 
         <div class="price-card" id="priceCard">
           <table class="price-table" id="priceTable">
-            <thead>
+            <thead id="priceHead">
               <tr>
                 <th>사이즈</th>
                 <th>건식</th>
@@ -1032,8 +1709,49 @@
         </div>
 
         <p class="price-note">
-          · 카페트, 매트, 의자 및 특수 오염·비규격 사이즈는 사진 전송 후 개별 안내해 드립니다.
+          · 카페트·의자 금액은 케어리스트가 <strong>숨고 프로필에 공개된 실제 거래 사례</strong>의 결제 금액을 기준으로 안내드립니다. 원단·규격·수량·오염도에 따라 달라질 수 있어, 정확한 금액은 오염 부위 사진을 보내주시면 상담 후 안내해 드립니다.<br />
+          · 카페트는 댁에서 수거해 작업장에서 세척·건조·살균 후 다시 배송해 드립니다. 매트리스·소파 외 품목(차량 시트, 사무실·상업공간 등)도 사진 상담 후 별도 견적입니다.
         </p>
+
+        <details class="case-details">
+          <summary>숨고 실제 거래 사례 금액 전체 보기</summary>
+          <div class="case-body">
+            <div class="case-group">
+              <h4>소파</h4>
+              <ul>
+                <li><span>2인 패브릭 소파 (쌍촌동 · 서구 5년 사용)</span><b>69,000원</b></li>
+                <li><span>4인 리클라이너 소파 (신가동)</span><b>100,000원</b></li>
+                <li><span>4인 소파 (농성동 · 동구 구성로 L자형)</span><b>110,000원</b></li>
+                <li><span>4인 소파 + 스툴 (남구 서동로)</span><b>120,000원</b></li>
+                <li><span>6인용 소파 (서구)</span><b>140,000원</b></li>
+              </ul>
+            </div>
+            <div class="case-group">
+              <h4>매트리스</h4>
+              <ul>
+                <li><span>싱글 매트리스 (신가동 · 동림동)</span><b>80,000원</b></li>
+                <li><span>슈퍼싱글 매트리스 토사물 케어 (계림동)</span><b>90,000원</b></li>
+                <li><span>매트리스 클리닝 (동림동)</span><b>90,000원</b></li>
+                <li><span>라지킹 매트리스 + 4인 소파 + 의자 4개 홈케어 풀패키지 (중흥동)</span><b>250,000원</b></li>
+                <li><span>신생아 맞이 홈 케어 (중흥동)</span><b>250,000원</b></li>
+              </ul>
+            </div>
+            <div class="case-group">
+              <h4>의자</h4>
+              <ul>
+                <li><span>패브릭 의자 (북구 · 신가동)</span><b>50,000원</b></li>
+                <li><span>패브릭 의자 4개 (북구 · 5년 사용)</span><b>80,000원</b></li>
+                <li><span>메쉬 게이밍 의자 2대 (매곡동 · 베이지·블랙)</span><b>80,000원</b></li>
+              </ul>
+            </div>
+            <div class="case-group">
+              <h4>카페트</h4>
+              <ul>
+                <li><span>190×290 대형 카페트 수거 세척 (서림로)</span><b>150,000원</b></li>
+              </ul>
+            </div>
+          </div>
+        </details>
 
         <div class="calc-bar" aria-label="간편 견적 계산기">
           <div class="field">
@@ -1041,10 +1759,12 @@
             <select id="calcCategory" class="select">
               <option value="mattress">매트리스</option>
               <option value="sofa">소파</option>
+              <option value="carpet">카페트</option>
+              <option value="chair">의자</option>
             </select>
           </div>
           <div class="field">
-            <label for="calcSize">사이즈</label>
+            <label for="calcSize">사이즈 · 수량</label>
             <select id="calcSize" class="select"></select>
           </div>
           <div class="field">
@@ -1072,7 +1792,7 @@
         <div class="items-grid">
           <article class="item-card">
             <div class="item-media">
-              <img src="mattress.png" alt="깨끗하게 관리된 화이트 퀼팅 매트리스" />
+              <img src="item-mattress.jpg" alt="케어를 마친 화이트 매트리스가 놓인 침실" loading="lazy" decoding="async" />
             </div>
             <div class="item-body">
               <h3 class="item-title">매트리스</h3>
@@ -1080,34 +1800,50 @@
               <div class="item-tags">
                 <span class="tag">S · SS · D · Q</span>
                 <span class="tag">K · LK · F</span>
+                <span class="tag">싱글 습식 90,000원~</span>
               </div>
             </div>
           </article>
 
           <article class="item-card">
             <div class="item-media">
-              <img src="hero.png" alt="깔끔하게 정돈된 아이보리 패브릭 소파와 거실 러그" />
+              <img src="item-sofa.jpg" alt="케어리스트가 작업한 6인용 곡선 화이트 패브릭 소파가 놓인 거실" loading="lazy" decoding="async" />
             </div>
             <div class="item-body">
               <h3 class="item-title">패브릭 소파</h3>
-              <p class="item-desc">아쿠아텍스, 조야, 리넨 등 패브릭 소파의 커피·음료 얼룩과 반려동물 흔적을 관리합니다.</p>
+              <p class="item-desc">아쿠아텍스, 조야, 스웨이드 등 패브릭 소파의 생활 얼룩과 반려동물 흔적, 냄새까지 관리합니다.</p>
               <div class="item-tags">
                 <span class="tag">2인~6인</span>
-                <span class="tag">건식·습식</span>
+                <span class="tag">4인 습식 100,000원</span>
               </div>
             </div>
           </article>
 
           <article class="item-card">
             <div class="item-media">
-              <img src="fabric-care.png" alt="따뜻한 톤의 패브릭 의자와 직조 카페트" />
+              <img src="item-carpet.jpg" alt="거실에 깔린 대형 카페트" loading="lazy" decoding="async" />
             </div>
             <div class="item-body">
-              <h3 class="item-title">카펫 · 매트 · 의자</h3>
-              <p class="item-desc">발자국 오염과 미세먼지가 깊게 박힌 카펫·매트, 식탁 의자·오피스 패브릭 체어를 깔끔하게 정돈합니다.</p>
+              <h3 class="item-title">카페트 · 러그</h3>
+              <p class="item-desc">댁에서 수거해 작업장에서 먼지 제거·전용 세제 세척·충분한 건조·살균·탈취 후 포장 배송합니다.</p>
               <div class="item-tags">
-                <span class="tag">가정·상업공간</span>
-                <span class="tag">맞춤 견적</span>
+                <span class="tag">수거 세척 · 배송</span>
+                <span class="tag">190×290 150,000원</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-media">
+              <img src="item-chair.jpg" alt="케어 전후를 비교한 화이트 패브릭 식탁 의자들" loading="lazy" decoding="async" />
+            </div>
+            <div class="item-body">
+              <h3 class="item-title">패브릭 의자</h3>
+              <p class="item-desc">식탁 의자, 사무용 의자, 메쉬 게이밍 의자까지 — 섬유 구멍 속 각질과 생활 얼룩을 건식+습식으로 케어합니다.</p>
+              <div class="item-tags">
+                <span class="tag">1개 50,000원</span>
+                <span class="tag">4개 80,000원</span>
+                <span class="tag">게이밍 2대 80,000원</span>
               </div>
             </div>
           </article>
@@ -1115,34 +1851,163 @@
       </div>
     </section>
 
-    <section id="process" class="section-alt">
+    <section id="field" class="section-alt">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">케어리스트 진행 과정</h2>
-          <p class="section-sub">상담부터 방문 케어, 건조·관리 가이드까지 박찬영 대표가 직접 진행합니다.</p>
+          <h2 class="section-title">현장 작업 영상</h2>
+          <p class="section-sub">케어리스트의 실제 작업 과정을 영상으로 담았습니다.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
-            <h3 class="step-title">품목·사진 문의</h3>
-            <p class="step-desc">전화, 카카오톡 채널, 인스타 DM으로 가구 사진과 희망 일정을 보내주세요.</p>
+        <div class="video-wrap">
+          <div class="phone-frame">
+            <video src="field-video.mp4" poster="field-video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
           </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3 class="step-title">소재·오염 진단</h3>
-            <p class="step-desc">현장 방문 후 원단 특성과 오염 깊이를 확인하고 건식/습식을 결정합니다.</p>
+          <div class="video-copy">
+            <h3>광주 북구 동림동 · 매트리스 클리닝 현장 (36초)</h3>
+            <p>
+              침대를 분해한 뒤 매트리스 전용 장비로 먼지를 흡입하고, 깊은 곳의 찌든 때를 온수로 습식 추출해 뽀송하게 마무리한 현장입니다.
+              매트리스뿐 아니라 침대 프레임까지 꼼꼼하게 케어했어요.
+            </p>
+            <p>
+              실제 작업 영상 그대로를 모바일에서 빠르게 볼 수 있도록 720p 무음 영상으로 가볍게 최적화했습니다. (영상 길이 36초 · H.264 MP4)
+            </p>
+            <div class="video-tags">
+              <span class="tag">북구 동림동</span>
+              <span class="tag">매트리스</span>
+              <span class="tag">건식+습식</span>
+              <span class="tag">720p · 5.4MB</span>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3 class="step-title">건식·습식 정밀 케어</h3>
-            <p class="step-desc">심층 진공 흡입과 저자극 케어 솔루션으로 속 먼지와 얼룩을 세정합니다.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">04</div>
-            <h3 class="step-title">확인 및 관리 가이드</h3>
-            <p class="step-desc">작업 결과를 함께 확인하고, 원단별 건조·유지 관리 팁을 안내해 드립니다.</p>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">현장 케어 스토리</h2>
+          <p class="section-sub">직접 방문한 광주 곳곳의 작업 이야기를 따뜻한 시선으로 담았습니다. 오늘도 고객님 댁에 다녀온 진짜 기록입니다.</p>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card">
+            <div class="story-media">
+              <img src="story-lshape.jpg" alt="아이보리 L자형 패브릭 소파의 모듈 쿠션" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 동구 구성로 · 4인 L자형 소파</span>
+              <h3 class="story-title">출산을 앞두고 맞이한 아이보리 4인 L자형 소파 살균 케어</h3>
+              <p class="story-excerpt">오늘은 광주 동구 구성로 고객님 댁에 방문하여 밝은 아이보리 톤의 4인용 L자형 패브릭 소파 건식 및 습식 클리닝을 진행했습니다. 겉으로는 깨끗해 보여도, 출산을 앞둔 아기를 맞이하기 위해 위생·살균 케어를 맡겨주셨어요.</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>출산 전, 꼭 필요한 소파 케어</strong><br />이번 현장은 소파가 전체적으로 깔끔하게 관리되어 있었지만, 출산을 앞두고 태어날 아기를 맞이하기 위해 위생과 살균 케어가 꼭 필요한 상황이라 작업을 맡겨주셨습니다. 겉으로 깨끗해 보이는 패브릭 소파라도 섬유 깊숙한 곳에는 생활 먼지와 미세 각질, 땀 등이 스며들어 있어 면역력이 약한 신생아와 산모가 함께 쓰기 전에는 반드시 소파 케어가 필요합니다.</p>
+                  <p><strong>원단을 살리며 위생을 최대로</strong><br />이번 청소는 원단 손상을 최소화하면서 위생 수준을 최대로 끌어올리기 위해 꼼꼼한 건식 흡입 &gt; 순한 전용 세제로 습식 케어 &gt; 세제 잔여물 없는 맑은 물 반복 헹굼 &gt; 연무 살균·탈취 마무리 순서로 꼼꼼하게 진행했습니다.</p>
+                  <p>모듈형 소파의 이동식 등받이 쿠션과 팔걸이, 코너 방석 사이사이의 좁은 틈새까지 모두 젖히고 분리해 숨어 있던 미세먼지를 정밀 건식 흡입했고, 스웨이드 질감의 패브릭 원단 결을 살리면서 생활 오염을 습식으로 추출했습니다. 소파 좌방석부터 등받이, 틈새까지 미세 연무 살균을 꼼꼼히 분사해 보이지 않는 유해 세균까지 케어했습니다.</p>
+                  <p>출산 준비로 바쁘신 와중에 소중한 공간의 위생 관리를 맡겨주셔서 진심으로 감사드리며, 순산하시길 응원하겠습니다! 출산 전 아기 맞이 대청소나 반려동물과 함께 쓰는 소파의 살균·위생 케어가 필요하시다면 언제든 편하게 문의해 주세요.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img src="story-carpet.jpg" alt="습식 세척 중인 대형 카페트에서 오염수가 빠져나오는 모습" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 북구 서림로 · 190×290 카페트</span>
+              <h3 class="story-title">190×290 대형 카페트, 수거부터 세척·건조·배송까지</h3>
+              <p class="story-excerpt">오늘은 광주 북구 서림로 고객님 댁에서 190×290 사이즈 대형 카페트를 수거하여 작업장에서 세척 및 건조 후 다시 댁으로 배송해 드린 작업 사례를 소개해 드립니다.</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>집에서 빨래하기 막막한 큰 카페트</strong><br />190×290 크기의 큰 카페트는 부피와 무게가 상당해 가정에서 직접 빨래하거나 말리기 어렵고, 실내에서 물청소를 하면 습기 때문에 건조에 애를 먹기 쉽습니다. 특히 바닥에 깔아두고 쓰는 만큼 생활 먼지와 각질, 얼룩이 쌓이기 쉬워 주기적인 전문 케어가 중요합니다.</p>
+                  <p><strong>수거 → 작업장 세척·건조 → 배송</strong><br />이번 작업은 고객님의 번거로움을 덜어드리기 위해 댁에서 직접 카페트를 수거한 뒤, 작업장에서 먼지 제거 &gt; 전용 세제를 이용한 얼룩 제거 및 세척 &gt; 충분한 건조 &gt; 살균·탈취 및 보호 포장 배송 순으로 꼼꼼하게 진행했습니다.</p>
+                  <p>반려묘와 함께 지내는 공간에서도 안심하고 사용하실 수 있도록 세제 찌꺼기 없이 깔끔하게 헹구고 건조해 전달해 드렸습니다. 작업 후 포장·배송 과정에서 구겨짐이 발생할 수 있어요. 배송 받으신 후 카페트를 펼쳐 하루 정도 지나면 자연스럽게 구김이 사라집니다!</p>
+                  <p>크기가 커서 세탁·건조가 막막했던 카페트나 러그, 수거부터 세척·건조·배송까지 한 번에 맡겨보세요!</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img src="story-recliner.jpg" alt="케어를 마친 화이트 4인용 리클라이너 소파" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 광산구 신가동 · 4인 리클라이너 소파</span>
+              <h3 class="story-title">노란 땀 자국과 검은 때 — 4인용 리클라이너 소파 건식+습식 케어</h3>
+              <p class="story-excerpt">광산구 신가동 4인용 리클라이너 소파 건식+습식 청소를 진행했습니다. 패브릭 소파를 오래 사용하신 고객님께서 소파 청소를 하고 싶다고 문의를 주셨습니다.</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>직접 청소해도 지워지지 않던 얼룩</strong><br />소파에는 노란 땀 자국과 검은 때가 심하게 올라와 있었어요. 고객님께서는 처음에는 직접 청소를 하셨는데 점점 얼룩이 지워지지 않는다고 하시더라고요.</p>
+                  <p><strong>건식 → 불림 → 습식 추출 → 피톤치드 · 살균수</strong><br />건식 청소로 먼지를 제거한 뒤 오염 부위에 세제를 도포해 오염물의 반응을 기다리고, 오염물이 녹기 시작하면 습식 청소로 오염물을 빨아들여 제거했습니다. 이 과정을 반복해 얼룩을 제거했고, 그 후 헹굼 작업과 피톤치드 연무, 살균수 분무까지 완벽하게 마무리했습니다.</p>
+                  <p>작업이 끝나고 고객님께서 앞으로 정기적으로 청소를 맡기겠다고 말씀해주셨는데, 그 순간 이 일을 정말 잘했다는 생각에 스스로 뿌듯했습니다. 앞으로도 계속 고객님께서 만족하시고 또 불러주실 수 있도록 최선을 다하는 케어리스트 되겠습니다. 감사합니다^^</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img src="story-gaming.jpg" alt="창가에 놓인 베이지·블랙 메쉬 게이밍 의자 두 대" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 북구 매곡동 · 메쉬 게이밍 의자 2대</span>
+              <h3 class="story-title">구멍 속 각질까지 비워낸 메쉬 게이밍 의자 2대 케어</h3>
+              <p class="story-excerpt">오늘은 광주 북구 매곡동 고객님 댁에 방문하여 블랙과 베이지 컬러의 메쉬 소재 게이밍 의자 2대 건식 및 습식 케어를 진행했습니다.</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>매쉬 구멍 사이사이에 박힌 오염</strong><br />매쉬 소재 의자는 통기성이 좋아 장시간 앉아 사용하기 좋지만, 미세한 구멍 사이사이로 피부 각질과 먼지, 부스러기 같은 오염 건더기가 깊이 박히기 쉽습니다. 특히 밝은 베이지 컬러 의자는 땀과 생활 때가 배어들어 전체적으로 어둡고 칙칙하게 얼룩이 지는 경우가 많습니다.</p>
+                  <p>이번 청소는 매쉬 원단의 손상을 방지하면서 속까지 깨끗하게 비워내기 위해 타격·진동 건식 흡입 &gt; 전용 약품 도포 및 불림 &gt; 습식 추출 &gt; 맑은 물 반복 헹굼 및 연무 살균·탈취 순서로 꼼꼼하게 진행했습니다.</p>
+                  <p>원단 표면을 톡톡 두드려 매쉬 구멍 깊숙이 끼어 있던 각질과 먼지, 이물질을 밖으로 빼내면서 동시에 건식 청소기로 즉각 흡입해 내부 먼지를 제거했습니다. 어둡게 때가 탄 베이지 의자와 손이 많이 닿는 팔걸이·좌방석 부위는 전용 케미컬에 불린 뒤 습식 석션으로 짙은 회색빛 오염수를 말끔히 추출했고, 의자 앞뒤 전체에 미세 연무를 분사해 살균·탈취까지 마무리했습니다.</p>
+                  <p>고객님께서 작업 후 맑아진 의자 색감과 추출된 오염수를 확인하시고 매우 만족해주셨어요ㅎㅎ 매일 장시간 피부와 맞닿는 게이밍 의자·사무용 의자, 집에서 닦기 어려우셨다면 건식+습식 케어로 새것처럼 쾌적하게 관리해 보세요!</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img src="story-seodong.jpg" alt="남구 서동로 아이보리 4인 소파 모서리 작업 전·후 비교" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 남구 서동로 · 4인 소파 + 스툴</span>
+              <h3 class="story-title">방석 틈새·벨크로 먼지까지 잡은 아이보리 4인 소파와 스툴</h3>
+              <p class="story-excerpt">오늘은 광주 남구 서동로 고객님 댁에 방문하여 스툴이 포함된 밝은 아이보리 톤의 4인용 패브릭 소파 건식 및 습식 케어를 진행했습니다!</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>밝은 소파일수록 눈에 띄는 생활 때</strong><br />밝은 색상의 패브릭 소파는 집안을 화사하게 만들어 주지만, 시간이 지날수록 좌방석의 칙칙한 생활 때나 하단 모서리의 오염이 눈에 띄기 쉽습니다. 또한 방석 아래 틈새와 벨크로 부위에는 보이지 않는 먼지와 이물질이 쌓이기 마련이에요.</p>
+                  <p>이번 청소는 소파 소재와 오염도를 먼저 확인한 뒤, 건식 흡입 &gt; 친환경 전용 약품 도포 및 불림 &gt; 고압 습식 추출 &gt; 맑은 물 반복 헹굼 및 살균·탈취 마무리 순서로 꼼꼼하게 진행했습니다.</p>
+                  <p>좌방석을 분리해 내부 틈새에 끼어 있던 작은 이물질과 벨크로에 엉킨 먼지, 보풀까지 깔끔하게 흡입 제거했고, 칙칙해졌던 좌방석과 스툴 상단, 소파 하단 모서리의 찌든 얼룩은 전용 케미컬에 불린 뒤 고압 습식 석션으로 오염수를 말끔히 추출했습니다. 세제 잔여물이 남지 않도록 반복 헹굼과 강력한 흡입으로 원단 본연의 밝은 아이보리 톤을 살리고 살균·탈취로 마무리했습니다.</p>
+                  <p>작업 내내 믿고 맡겨주시고, 시원하게 드시라고 챙겨주신 음료 덕분에 기분 좋게 마무리할 수 있었습니다. 정말 감사드립니다! 소파 틈새 먼지부터 눈에 띄는 생활 얼룩까지, 겉과 속 모두 새것처럼 관리하고 싶으시다면 언제든 편하게 문의해 주세요.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img src="process-finish.jpg" alt="케어를 마치고 가지런히 정돈된 소파 방석과 쿠션" loading="lazy" decoding="async" />
+            </div>
+            <div class="story-body">
+              <span class="story-meta">광주 북구 중흥동 · 홈케어 풀패키지</span>
+              <h3 class="story-title">라지킹 매트리스부터 4인 소파, 의자 4개까지 — 홈케어 풀패키지</h3>
+              <p class="story-excerpt">오늘은 광주 북구 중흥동 고객님 댁에 방문하여 라지킹 사이즈 대형 매트리스부터 거실 4인용 소파, 그리고 오염되기 쉬운 패브릭 식탁 의자 4개까지 한 번에 케어해 드렸습니다!</p>
+              <details class="story-more">
+                <summary>전체 이야기 읽기</summary>
+                <div class="story-full">
+                  <p><strong>작업 품목</strong> — 라지킹(LK) 매트리스 1개, 4인용 소파 1개, 패브릭 의자 4개</p>
+                  <p>1. 건식 케어(집진): 고성능 진공 장비로 표면 및 틈새 깊숙이 박힌 미세먼지, 진드기 사체, 머리카락 등 이물질을 1차 제거합니다.<br />2. 전용 약품 도포 &amp; 불림: 원단 손상 없는 친환경 전용 세제를 도포해 생활 찌든 때와 얼룩을 분해합니다.<br />3. 습식 클리닝: 강력한 습식 추출(석션) 장비로 내부 오염수까지 말끔하게 흡입합니다.<br />4. 반복 헹굼 &amp; 살균·항균 케어: 잔여 세제가 남지 않도록 깨끗하게 헹궈낸 뒤 살균수 분무 및 피톤치드 항균·탈취로 마무리했습니다.</p>
+                  <p>패브릭 제품은 겉은 멀쩡해 보여도 습식 케어를 진행해 보면 시커먼 오염수가 나오는 경우가 많습니다. 여러 품목을 한 번에 맡겨주신 만큼 구석구석 꼼꼼하게 작업해 드렸고, 작업 후 맑아진 물과 산뜻해진 컨디션을 보시며 고객님께서도 매우 만족해하셨습니다!</p>
+                  <p>가족의 피부와 호흡기가 직접 닿는 가구, 주기적인 전문 케어로 쾌적하게 관리해 보세요. 궁금하신 점이나 견적 문의는 언제든 편하게 채팅으로 남겨주세요!</p>
+                </div>
+              </details>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1156,7 +2021,7 @@
 
         <div class="contact-grid">
           <div class="card-preview">
-            <img src="business-card.jpg" alt="케어리스트 박찬영 대표 명함 및 카카오톡 채널 QR 코드" />
+            <img src="business-card.jpg" alt="케어리스트 박찬영 대표 명함 및 카카오톡 채널 QR 코드" loading="lazy" decoding="async" />
             <p class="card-caption">우측 상단 QR 코드로 카카오톡 채널 ‘케어리스트’ 문의·예약 가능</p>
           </div>
 
@@ -1176,7 +2041,7 @@
               </div>
               <div class="info-row">
                 <span class="info-label">숨고</span>
-                <span class="info-val"><a href="https://www.soomgo.com/profile/users/11747616">케어리스트 숨고 프로필</a></span>
+                <span class="info-val"><a href="https://www.soomgo.com/profile/users/11747616">케어리스트 숨고 프로필</a><br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">평점 5.0 · 리뷰 11 · 고용 12 · 로켓응답</span></span>
               </div>
               <div class="info-row">
                 <span class="info-label">이메일</span>
@@ -1188,7 +2053,7 @@
               </div>
               <div class="info-row">
                 <span class="info-label">운영시간</span>
-                <span class="info-val">08:00 ~ 22:00<br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">상황에 따라 시간 조율 가능 · 일요일 휴무</span></span>
+                <span class="info-val">07:00 ~ 22:00<br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">상황에 따라 더 이른·늦은 시간 조율 가능 · 일요일 휴무</span></span>
               </div>
               <div class="info-row">
                 <span class="info-label">위치</span>
@@ -1196,7 +2061,11 @@
               </div>
               <div class="info-row">
                 <span class="info-label">출장지역</span>
-                <span class="info-val">광주광역시 전 지역<br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">동구 · 서구 · 남구 · 북구 · 광산구</span></span>
+                <span class="info-val">광주광역시 전 지역 (최대 30km)<br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">동구 · 서구 · 남구 · 북구 · 광산구</span></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">보유 자격증</span>
+                <span class="info-val" style="font-weight:600;font-size:0.86rem;">설비보전기능사 · 공조냉동기계기능사 · 지게차운전기능사 · 공조냉동기계산업기사</span>
               </div>
             </div>
 
@@ -1221,7 +2090,7 @@
             <div class="chip-group" id="itemChips">
               <button type="button" class="chip-btn" data-val="매트리스" aria-pressed="true">매트리스</button>
               <button type="button" class="chip-btn" data-val="패브릭 소파" aria-pressed="false">패브릭 소파</button>
-              <button type="button" class="chip-btn" data-val="카펫·매트" aria-pressed="false">카펫·매트</button>
+              <button type="button" class="chip-btn" data-val="카페트" aria-pressed="false">카페트</button>
               <button type="button" class="chip-btn" data-val="패브릭 의자" aria-pressed="false">패브릭 의자</button>
             </div>
           </div>
@@ -1269,8 +2138,8 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              습식 케어는 수분을 강하게 회수해 마무리하지만, 잔여 습기가 완전히 마를 때까지 환기하며 건조해 주셔야 합니다.
-              실내 온·습도와 소재 두께에 따라 건조 시간이 달라지므로 작업 후 예상 시간을 안내해 드립니다.
+              습식 케어는 고압 추출로 수분을 강하게 회수해 마무리하지만, 잔여 습기가 완전히 마를 때까지 환기하며 자연 건조해 주셔야 합니다.
+              자연 건조는 섬유 손상을 최소화하는 방법으로 약 5시간 정도 걸리며, 창문을 열어 환기하거나 선풍기·제습기를 사용하시면 더 빠르게 마릅니다.
             </div>
           </div>
 
@@ -1282,6 +2151,7 @@
             <div class="faq-a">
               오염 물질의 종류, 경과 시간, 원단 염색 상태에 따라 제거 정도가 다릅니다.
               사전에 사진을 보내주시고 현장에서 원단 상태를 확인한 뒤 가능한 범위와 주의사항을 솔직하게 말씀드립니다.
+              털 빠짐이 있는 원단은 손상을 줄이기 위해 비교적 순한 세제와 낮은 압력으로 작업하며, 완벽히 제거가 어려운 부분은 미리 안내드립니다.
             </div>
           </div>
 
@@ -1291,7 +2161,42 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a">
-              기본 운영시간은 오전 8시 ~ 오후 10시(일요일 휴무)이지만, 1인 대표가 직접 운영해 일정이 맞는 경우 더 이른 시간이나 늦은 시간도 조율 가능합니다. 편하게 문의해 주세요.
+              기본 운영시간은 오전 7시 ~ 오후 10시(일요일 휴무)이지만, 1인 대표가 직접 운영해 일정이 맞는 경우 더 이른 시간이나 늦은 시간도 조율 가능합니다. 편하게 문의해 주세요.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-q">
+              <span>카페트는 어떻게 케어하나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              댁에서 카페트를 직접 수거한 뒤 작업장에서 먼지 제거 &gt; 전용 세제를 이용한 얼룩 제거 및 세척 &gt; 충분한 건조 &gt; 살균·탈취 및 보호 포장 순으로 케어해 다시 댁까지 배송해 드립니다.
+              배송 과정에서 생긴 구김은 카페트를 펼쳐 하루 정도 지나면 자연스럽게 사라집니다. 규격과 오염도에 따라 견적이 달라지므로 사진을 보내주시면 안내해 드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-q">
+              <span>예약은 어떤 순서로 진행되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              1. 상담 및 견적 문의 — 채팅이나 전화로 청소할 패브릭 가구의 종류와 오염 상태를 확인합니다.<br />
+              2. 예약 확정 및 선입금 — 세부 조건을 조율한 뒤 안내해 드린 결제 수단으로 선입금이 완료되면 예약이 최종 확정됩니다.<br />
+              3. 방문 및 홈케어 서비스 — 예약된 일자에 방문하여 전문 장비와 친환경 약품으로 꼼꼼하게 케어해 드립니다.<br />
+              작업 시간은 가구 종류와 개수, 오염도에 따라 약 1시간에서 3시간 내외가 소요됩니다.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-q">
+              <span>A/S나 환불 규정은 어떻게 되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              선입금 후 진행되는 서비스 특성상 예약 취소 및 환불은 사전 고지된 규정에 따라 처리됩니다.
+              서비스 완료 후 과실로 인해 미흡한 부분이 발견될 경우 철저한 A/S를 보장해 드리고 있으니 안심하고 맡겨주세요.
             </div>
           </div>
         </div>
@@ -1305,12 +2210,12 @@
         <div class="footer-brand">케어리스트 CARELIST</div>
         <p style="margin-top:6px;">당신의 가구를 새것처럼, 건강하게! · 박찬영 대표</p>
         <p style="margin-top:4px;">광주 서구 상무오월로29번길 16-1 · <a href="https://naver.me/5c89IQtg" style="text-decoration:underline;font-weight:600;">네이버 지도</a></p>
-        <p style="margin-top:4px;">광주광역시 전 지역 · 매트리스 · 소파 · 카펫/매트 · 의자 건식·습식 전문 케어</p>
+        <p style="margin-top:4px;">광주광역시 전 지역 · 매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어</p>
       </div>
       <div>
         <p>전화 <a href="tel:01056423554" style="font-weight:700;text-decoration:underline;">010-5642-3554</a> · 인스타 <a href="https://www.instagram.com/carelist_check" style="font-weight:700;text-decoration:underline;">@carelist_check</a></p>
         <p style="margin-top:4px;"><a href="https://pf.kakao.com/_hxjuFX/chat" style="text-decoration:underline;">카카오톡 채널</a> · <a href="https://open.kakao.com/o/stTdsjRi" style="text-decoration:underline;">오픈채팅</a> · <a href="https://www.soomgo.com/profile/users/11747616" style="text-decoration:underline;">숨고</a></p>
-        <p style="margin-top:4px;">pcy12234@naver.com · 08:00~22:00 (일요일 휴무 · 조율 가능)</p>
+        <p style="margin-top:4px;">pcy12234@naver.com · 07:00~22:00 (일요일 휴무 · 시간 조율 가능)</p>
       </div>
     </div>
   </footer>
@@ -1343,8 +2248,8 @@
         meta: [
           ["권장 대상", "얼룩 · 냄새 · 반려동물 흔적"],
           ["작업 방식", "전용 세정액 · 고압 분사 및 추출"],
-          ["건조 시간", "소재·환경에 따라 자연 건조 필요"],
-          ["비용 범위", "소파 70,000원~ / 매트리스 90,000원~"]
+          ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
+          ["비용 범위", "소파 2인 70,000원~ · 4인 100,000원 / 매트리스 90,000원~"]
         ]
       },
       both: {
@@ -1358,8 +2263,8 @@
         meta: [
           ["권장 대상", "장기 미관리 · 이사 · 신혼·아기 가정"],
           ["작업 방식", "건식 딥클린 + 습식 세정 추출"],
-          ["건조 시간", "소재·환경에 따라 자연 건조 필요"],
-          ["비용 안내", "품목·상태별 맞춤 상담"]
+          ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
+          ["비용 안내", "카페트 190×290 150,000원 / 의자 1개 50,000원~ · 품목·상태별 상담"]
         ]
       }
     };
@@ -1377,9 +2282,41 @@
       sofa: [
         { size: "2인", sub: "~140cm", dry: 50000, wet: 70000 },
         { size: "3인", sub: "~200cm", dry: 50000, wet: 90000 },
-        { size: "4인", sub: "~260cm", dry: 60000, wet: 110000 },
+        { size: "4인", sub: "~260cm", dry: 60000, wet: 100000 },
         { size: "5인", sub: "~320cm", dry: 70000, wet: 140000 },
         { size: "6인", sub: "~380cm", dry: 80000, wet: 170000 }
+      ],
+      carpet: [
+        { size: "190×290", sub: "대형 카페트 · 수거 세척·건조·배송", combo: 150000 },
+        { size: "기타 규격", sub: "러그 · 소형~대형 · 사진 상담", custom: true }
+      ],
+      chair: [
+        { size: "패브릭 의자 1개", sub: "식탁·사무용", combo: 50000 },
+        { size: "패브릭 의자 4개", sub: "1개 기준 20,000원", combo: 80000 },
+        { size: "메쉬 게이밍 의자 2대", sub: "베이지·블랙", combo: 80000 },
+        { size: "그 외 수량 · 특수 원단", sub: "사진 상담", custom: true }
+      ]
+    };
+
+    const TABLE_HEAD = {
+      mattress: ["사이즈", "건식", "습식"],
+      sofa: ["사이즈", "건식", "습식"],
+      carpet: ["규격", "금액", "기준"],
+      chair: ["품목", "금액", "기준"]
+    };
+
+    const PRICE_ROWS = {
+      mattress: PRICES.mattress.map(r => ({ size: r.size, sub: r.sub, cells: [r.dry, r.wet] })),
+      sofa: PRICES.sofa.map(r => ({ size: r.size, sub: r.sub, cells: [r.dry, r.wet] })),
+      carpet: [
+        { size: "190×290", sub: "대형 카페트", cells: [150000, "수거 → 작업장 세척·건조 → 살균·탈취 → 배송"] },
+        { size: "기타 규격", sub: "러그 · 소형~대형", custom: true, cells: ["별도 견적", "사진 전송 후 상담"] }
+      ],
+      chair: [
+        { size: "패브릭 의자 1개", sub: "식탁 의자 · 사무용", cells: [50000, "건식 + 습식 케어"] },
+        { size: "패브릭 의자 4개", sub: "1개 기준 20,000원", cells: [80000, "건식 + 습식 케어"] },
+        { size: "메쉬 게이밍 의자 2대", sub: "베이지 · 블랙", cells: [80000, "건식 + 습식 케어"] },
+        { size: "그 외 수량 · 특수 원단", sub: "사진 상담", custom: true, cells: ["별도 견적", "수량·원단 확인 후 안내"] }
       ]
     };
 
@@ -1417,15 +2354,18 @@
 
     // Price table tabs
     const priceTabs = document.querySelectorAll('.price-tab');
+    const priceHead = document.getElementById('priceHead');
     const priceBody = document.getElementById('priceBody');
 
     function renderPriceTable(cat) {
-      const rows = PRICES[cat] || PRICES.mattress;
+      const head = TABLE_HEAD[cat] || TABLE_HEAD.mattress;
+      const rows = PRICE_ROWS[cat] || PRICE_ROWS.mattress;
+      priceHead.innerHTML = `<tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>`;
       priceBody.innerHTML = rows.map(r => `
         <tr>
           <td>${r.size}<span class="size-sub">${r.sub}</span></td>
-          <td>${won(r.dry)}</td>
-          <td>${won(r.wet)}</td>
+          <td>${typeof r.cells[0] === 'number' ? won(r.cells[0]) : r.cells[0]}</td>
+          <td>${typeof r.cells[1] === 'number' ? won(r.cells[1]) : r.cells[1]}</td>
         </tr>
       `).join('');
       priceTabs.forEach(btn => btn.setAttribute('aria-selected', btn.dataset.ptab === cat ? 'true' : 'false'));
@@ -1441,16 +2381,32 @@
     const calcSize = document.getElementById('calcSize');
     const calcMethod = document.getElementById('calcMethod');
     const calcPrice = document.getElementById('calcPrice');
+    const isComboCategory = cat => cat === 'carpet' || cat === 'chair';
 
     function populateSizes() {
-      const list = PRICES[calcCategory.value];
+      const cat = calcCategory.value;
+      const list = PRICES[cat];
       calcSize.innerHTML = list.map((r, i) => `<option value="${i}">${r.size} (${r.sub})</option>`).join('');
+      if (isComboCategory(cat)) {
+        calcMethod.innerHTML = '<option value="combo">건식+습식 포함</option>';
+        calcMethod.disabled = true;
+      } else {
+        calcMethod.innerHTML = '<option value="dry">건식 케어</option><option value="wet">습식 케어</option>';
+        calcMethod.disabled = false;
+      }
       updateCalc();
     }
 
     function updateCalc() {
-      const row = PRICES[calcCategory.value][Number(calcSize.value)] || PRICES[calcCategory.value][0];
-      calcPrice.textContent = won(row[calcMethod.value]);
+      const cat = calcCategory.value;
+      const row = PRICES[cat][Number(calcSize.value)] || PRICES[cat][0];
+      if (row.custom) {
+        calcPrice.textContent = '별도 견적 · 상담';
+        calcPrice.classList.add('custom');
+        return;
+      }
+      calcPrice.classList.remove('custom');
+      calcPrice.textContent = won(row[isComboCategory(cat) ? 'combo' : calcMethod.value]);
     }
 
     calcCategory.addEventListener('change', populateSizes);
