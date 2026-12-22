@@ -92,6 +92,10 @@
       text-decoration: none;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     button, input, select, textarea {
       font: inherit;
       color: inherit;
@@ -1076,6 +1080,22 @@
       object-fit: cover;
     }
 
+    .video-fallback img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
+    .video-fallback p {
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #D9E6E3;
+      background: #0E1715;
+      text-align: center;
+      word-break: keep-all;
+    }
+
     .video-copy h3 {
       font-family: var(--font-display);
       font-size: 1.35rem;
@@ -1859,8 +1879,12 @@
         </div>
 
         <div class="video-wrap">
-          <div class="phone-frame">
-            <video src="field-video.mp4" poster="field-video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
+          <div class="phone-frame" id="videoFrame">
+            <video id="fieldVideo" src="field-video.mp4" poster="field-video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
+            <div class="video-fallback" id="videoFallback" hidden>
+              <img src="field-video-poster.jpg" alt="광주 북구 동림동 매트리스 클리닝 현장 영상 포스터" loading="lazy" decoding="async" />
+              <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
+            </div>
           </div>
           <div class="video-copy">
             <h3>광주 북구 동림동 · 매트리스 클리닝 현장 (36초)</h3>
@@ -2473,6 +2497,21 @@
       ['carelist_items', 'carelist_care_type', 'carelist_region', 'carelist_memo', 'carelist_last_inquiry']
         .forEach(k => localStorage.removeItem(k));
     });
+
+    // Field video: if the video file cannot be loaded (e.g. a viewer that only carries images), show the poster with a note
+    const fieldVideo = document.getElementById('fieldVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    function showVideoFallback() {
+      if (!fieldVideo || !videoFallback) return;
+      fieldVideo.hidden = true;
+      videoFallback.hidden = false;
+    }
+    if (fieldVideo) {
+      fieldVideo.addEventListener('error', showVideoFallback);
+      setTimeout(() => {
+        if (fieldVideo.networkState === 3 || (fieldVideo.error && fieldVideo.readyState === 0)) showVideoFallback();
+      }, 2500);
+    }
 
     // FAQ
     document.querySelectorAll('.faq-q').forEach(btn => {
