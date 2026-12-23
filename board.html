@@ -592,6 +592,30 @@
       letter-spacing: 0.01em;
     }
 
+    .post-video-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(11, 127, 110, 0.94);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+      box-shadow: 0 2px 10px rgba(10, 40, 34, 0.22);
+      pointer-events: none;
+    }
+
+    .post-video-badge .play-tri {
+      font-size: 0.62rem;
+      transform: translateY(-0.5px);
+    }
+
     .post-body {
       padding: 20px 20px 18px;
       display: flex;
@@ -815,6 +839,19 @@
       .gallery-stage img { max-height: 60vh; }
     }
 
+    .gallery-stage video {
+      display: block;
+      width: 100%;
+      max-height: 56vh;
+      max-height: 56dvh;
+      object-fit: contain;
+      background: #0E1715;
+    }
+
+    @media (min-width: 700px) {
+      .gallery-stage video { max-height: 60vh; }
+    }
+
     .gallery-nav {
       position: absolute;
       top: 50%;
@@ -882,6 +919,23 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .gallery-thumb.is-video {
+      position: relative;
+    }
+
+    .gallery-thumb.is-video::after {
+      content: '▶';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 127, 110, 0.55);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
     .gallery-thumb[aria-current="true"] {
@@ -1105,6 +1159,7 @@
         <div class="modal-gallery" id="modalGallery">
           <div class="gallery-stage">
             <img id="galleryImg" src="" alt="" />
+            <video id="galleryVideo" controls playsinline preload="metadata" hidden aria-label="게시글 영상"></video>
             <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="이전 사진">‹</button>
             <button type="button" class="gallery-nav next" id="galleryNext" aria-label="다음 사진">›</button>
             <span class="gallery-count" id="galleryCount"></span>
@@ -1157,6 +1212,7 @@
     var modalCloseBtn = document.getElementById('modalClose');
     var modalGallery = document.getElementById('modalGallery');
     var galleryImg = document.getElementById('galleryImg');
+    var galleryVideo = document.getElementById('galleryVideo');
     var galleryPrev = document.getElementById('galleryPrev');
     var galleryNext = document.getElementById('galleryNext');
     var galleryCount = document.getElementById('galleryCount');
@@ -1180,6 +1236,25 @@
       if (!src) return '';
       if (/^(https?:|data:|blob:)/i.test(src)) return src;
       return src.replace(/^\.\//, '');
+    }
+
+    function isVideo(src) {
+      return /\.mp4(\?|#|$)/i.test(String(src || ''));
+    }
+
+    function firstPhoto(post) {
+      if (!post || !post.images) return '';
+      for (var i = 0; i < post.images.length; i++) {
+        if (!isVideo(post.images[i])) return post.images[i];
+      }
+      return '';
+    }
+
+    function videoPoster(src, post) {
+      var s = resolveImg(src);
+      if (/field-video\.mp4(\?|#|$)/i.test(s)) return 'field-video-poster.jpg';
+      var derived = s.replace(/\.mp4(\?|#|$)/i, '.jpg$1');
+      return derived || resolveImg(firstPhoto(post));
     }
 
     function formatDate(value) {
@@ -1306,15 +1381,25 @@
     }
 
     function cardHtml(post) {
-      var img = post.images[0] ? resolveImg(post.images[0]) : '';
-      var photoCount = post.images.length > 1
-        ? '<span class="post-photo-count">사진 ' + post.images.length + '장</span>'
+      var videoSrc = '';
+      var photoTotal = 0;
+      post.images.forEach(function (src) {
+        if (isVideo(src)) { if (!videoSrc) videoSrc = src; }
+        else photoTotal += 1;
+      });
+      var img = videoSrc ? videoPoster(videoSrc, post) : (post.images[0] ? resolveImg(post.images[0]) : '');
+      var photoCount = photoTotal > 1
+        ? '<span class="post-photo-count">사진 ' + photoTotal + '장</span>'
+        : '';
+      var videoBadge = videoSrc
+        ? '<span class="post-video-badge"><span class="play-tri" aria-hidden="true">▶</span> 영상</span>'
         : '';
       var area = post.area ? '<span class="post-area">' + esc(post.area) + '</span>' : '';
       return '' +
         '<article class="post-card" data-id="' + esc(post.id) + '">' +
           '<div class="post-media">' +
             (img ? '<img src="' + esc(img) + '" alt="' + esc(post.title) + '" loading="lazy" decoding="async" />' : '') +
+            videoBadge +
             photoCount +
           '</div>' +
           '<div class="post-body">' +
@@ -1365,14 +1450,49 @@
     }
 
     /* ---------- modal ---------- */
+    function pauseGalleryVideo() {
+      if (!galleryVideo) return;
+      try { galleryVideo.pause(); } catch (_) {}
+    }
+
+    function clearGalleryVideo() {
+      if (!galleryVideo) return;
+      pauseGalleryVideo();
+      galleryVideo.hidden = true;
+      galleryVideo.onerror = null;
+      galleryVideo.removeAttribute('src');
+      galleryVideo.removeAttribute('poster');
+      try { galleryVideo.load(); } catch (_) {}
+    }
+
     function setGallery(index) {
       var post = state.modalPost;
       if (!post || !post.images.length) return;
       var total = post.images.length;
       state.galleryIndex = (index + total) % total;
-      var src = resolveImg(post.images[state.galleryIndex]);
-      galleryImg.src = src;
-      galleryImg.alt = post.title + ' 사진 ' + (state.galleryIndex + 1);
+      var raw = post.images[state.galleryIndex];
+      var src = resolveImg(raw);
+      var video = isVideo(raw);
+      if (video) {
+        galleryImg.hidden = true;
+        galleryImg.src = '';
+        galleryImg.alt = '';
+        galleryVideo.hidden = false;
+        galleryVideo.muted = false;
+        galleryVideo.poster = videoPoster(raw, post);
+        galleryVideo.src = src;
+        galleryVideo.onerror = function () {
+          var fallback = resolveImg(firstPhoto(post));
+          if (fallback && galleryVideo.poster !== fallback) galleryVideo.poster = fallback;
+        };
+        galleryVideo.setAttribute('aria-label', post.title + ' 영상');
+        try { galleryVideo.load(); } catch (_) {}
+      } else {
+        clearGalleryVideo();
+        galleryImg.hidden = false;
+        galleryImg.src = src;
+        galleryImg.alt = post.title + ' 사진 ' + (state.galleryIndex + 1);
+      }
       galleryCount.textContent = (state.galleryIndex + 1) + ' / ' + total;
       galleryPrev.hidden = total < 2;
       galleryNext.hidden = total < 2;
@@ -1419,9 +1539,18 @@
       modalGallery.hidden = !hasImages;
       if (hasImages) {
         galleryThumbs.innerHTML = post.images.map(function (src, i) {
-          return '<button type="button" class="gallery-thumb" data-index="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기"><img src="' + esc(resolveImg(src)) + '" alt="" /></button>';
+          var video = isVideo(src);
+          var thumbSrc = video ? videoPoster(src, post) : resolveImg(src);
+          return '<button type="button" class="gallery-thumb' + (video ? ' is-video' : '') + '" data-index="' + i + '" aria-label="' + (video ? '영상' : '사진') + ' ' + (i + 1) + ' 보기"><img src="' + esc(thumbSrc) + '" alt="" /></button>';
         }).join('');
         setGallery(0);
+        if (isVideo(post.images[0]) && galleryVideo) {
+          // 게시글을 눌러 들어오면 영상이 바로 재생되도록 시도 (브라우저가 막으면 컨트롤로 재생 가능)
+          try {
+            var playPromise = galleryVideo.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(function () {});
+          } catch (_) {}
+        }
       }
 
       modalBody.innerHTML = bodyHtml(post.body);
@@ -1441,6 +1570,7 @@
     function closeModal(options) {
       options = options || {};
       if (modalBackdrop.hidden) return;
+      clearGalleryVideo();
       modalBackdrop.hidden = true;
       modalScroll.scrollTop = 0;
       document.documentElement.style.overflow = '';
@@ -1504,6 +1634,9 @@
       if (e.key === 'Escape') {
         e.preventDefault();
         closeModal();
+      } else if (e.target && e.target.tagName === 'VIDEO') {
+        // 영상 컨트롤에 포커스가 있을 때는 좌우 키를 영상 탐색에 맡김
+        return;
       } else if (e.key === 'ArrowLeft') {
         setGallery(state.galleryIndex - 1);
       } else if (e.key === 'ArrowRight') {

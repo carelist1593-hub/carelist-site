@@ -686,6 +686,18 @@
       font-weight: 700;
     }
 
+    .img-preview .img-video-flag {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(17, 28, 26, 0.78);
+      color: #FFFFFF;
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
     .check-row {
       display: flex;
       align-items: center;
@@ -1228,6 +1240,17 @@
       return src.replace(/^\.\//, '');
     }
 
+    function isVideoSrc(src) {
+      return /\.mp4(\?|#|$)/i.test(String(src || ''));
+    }
+
+    function mediaThumb(src) {
+      var s = resolveImg(src);
+      if (!isVideoSrc(s)) return s;
+      if (/field-video\.mp4(\?|#|$)/i.test(s)) return 'field-video-poster.jpg';
+      return s.replace(/\.mp4(\?|#|$)/i, '.jpg$1');
+    }
+
     function normalizePost(row) {
       var images = row.images;
       if (typeof images === 'string') {
@@ -1758,7 +1781,7 @@
       el.adminState.innerHTML = '';
 
       el.adminList.innerHTML = list.map(function (post) {
-        var cover = post.images[0] ? resolveImg(post.images[0]) : '';
+        var cover = post.images[0] ? mediaThumb(post.images[0]) : '';
         var thumb = cover
           ? '<img src="' + esc(cover) + '" alt="" loading="lazy" />'
           : '사진 없음';
@@ -1767,7 +1790,10 @@
           ? '<span class="badge badge-published">공개</span>'
           : '<span class="badge badge-hidden">숨김</span>';
         var toggleLabel = post.status === 'published' ? '숨김으로' : '공개로';
-        var meta = [formatDate(post.createdAt), post.area, '사진 ' + post.images.length + '장'].filter(Boolean).join(' · ');
+        var videoCount = post.images.filter(isVideoSrc).length;
+        var photoCount = post.images.length - videoCount;
+        var mediaMeta = [photoCount ? '사진 ' + photoCount + '장' : '', videoCount ? '영상 ' + videoCount + '개' : ''].filter(Boolean).join(' · ');
+        var meta = [formatDate(post.createdAt), post.area, mediaMeta].filter(Boolean).join(' · ');
 
         return '' +
           '<article class="admin-card' + (post.status === 'hidden' ? ' is-hidden' : '') + '" data-id="' + esc(post.id) + '">' +
@@ -1793,11 +1819,13 @@
     /* ---------- editor ---------- */
     function renderEditorImages() {
       el.imagePreviews.innerHTML = state.editorImages.map(function (img, i) {
+        var isVid = isVideoSrc(img.src);
         return '' +
           '<div class="img-preview" data-index="' + i + '">' +
-            '<img src="' + esc(img.src) + '" alt="선택한 사진 ' + (i + 1) + '" />' +
+            '<img src="' + esc(isVid ? mediaThumb(img.src) : img.src) + '" alt="' + (isVid ? '선택한 영상 ' : '선택한 사진 ') + (i + 1) + '" />' +
             (i === 0 ? '<span class="img-cover-flag">대표</span>' : '') +
-            '<button type="button" class="img-remove" data-index="' + i + '" aria-label="사진 ' + (i + 1) + ' 빼기">✕</button>' +
+            (isVid ? '<span class="img-video-flag">▶ 영상</span>' : '') +
+            '<button type="button" class="img-remove" data-index="' + i + '" aria-label="' + (isVid ? '영상 ' : '사진 ') + (i + 1) + ' 빼기">✕</button>' +
           '</div>';
       }).join('');
     }
