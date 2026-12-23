@@ -241,6 +241,7 @@
     }
 
     .brand-en {
+      display: inline-flex;
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.16em;
@@ -278,14 +279,19 @@
       /* 모바일·태블릿: 로고 옆에 '케어리스트' 바로 아래 'CARELIST' 2줄 배치 */
       .brand-text {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        width: -moz-fit-content;
+        width: fit-content;
         gap: 0;
         line-height: 1.05;
       }
+      /* '케어리스트'와 같은 폭으로 양끝 맞춤 (C … T 글자를 space-between으로 펼침) */
       .brand-en {
-        display: block;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
         font-size: 0.56rem;
-        letter-spacing: 0.14em;
+        letter-spacing: 0;
         line-height: 1;
         margin-top: 2px;
       }
@@ -2413,7 +2419,7 @@
     <div class="container topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-logo-wrap"><img src="logo-mark.png" alt="케어리스트 로고"  data-edit-img="img.logo" /></span>
-        <span class="brand-text"><span class="brand-ko">케어리스트</span><span class="brand-en">CARELIST</span></span>
+        <span class="brand-text"><span class="brand-ko">케어리스트</span><span class="brand-en" aria-label="CARELIST"><span aria-hidden="true">C</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span><span aria-hidden="true">E</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span></span></span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#care-methods">건식·습식</a>
