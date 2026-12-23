@@ -1800,6 +1800,180 @@
       display: block;
     }
 
+    /* Customer Reviews */
+    .review-summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 22px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .review-score {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .review-score span {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0;
+    }
+
+    .review-summary-stars {
+      color: var(--accent);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .review-summary-text {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .review-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 640px) {
+      .review-keywords { margin-left: 0; width: 100%; }
+    }
+
+    .review-keywords .tag {
+      font-size: 0.74rem;
+      padding: 5px 10px;
+    }
+
+    .reviews-grid {
+      columns: 1;
+      column-gap: 20px;
+    }
+
+    @media (min-width: 700px) {
+      .reviews-grid { columns: 2; }
+    }
+
+    @media (min-width: 1000px) {
+      .reviews-grid { columns: 3; column-gap: 22px; }
+    }
+
+    .review-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 0 0 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 0.98rem;
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+
+    .review-rating {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-text {
+      font-size: 0.93rem;
+      line-height: 1.76;
+      color: var(--ink-muted);
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .review-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .review-tags .tag {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+    }
+
+    .review-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .review-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .review-date {
+      margin-left: auto;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .reviews-more {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
     /* Footer — calm porcelain close */
     footer {
       padding: 48px 0 56px;
@@ -1860,6 +2034,7 @@
         <a href="#process">케어 공정</a>
         <a href="#gallery">Before/After</a>
         <a href="#pricing">가격표</a>
+        <a href="#reviews">리뷰</a>
         <a href="#stories">현장 이야기</a>
         <a href="board.html">게시판</a>
         <a href="#inquiry">예약·문의</a>
@@ -1879,10 +2054,6 @@
             매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어.<br />
             박찬영 대표가 상담부터 시공·건조 안내까지 꼼꼼하게 직접 관리합니다.
           </p>
-          <div class="hero-actions">
-            <a href="#pricing" class="btn btn-primary">가격표 확인하기</a>
-            <a href="tel:01056423554" class="btn btn-secondary">010-5642-3554</a>
-          </div>
         </div>
         <figure class="hero-visual">
           <div class="hero-photo">
@@ -2269,7 +2440,6 @@
               <span class="tag">북구 동림동</span>
               <span class="tag">매트리스</span>
               <span class="tag">건식+습식</span>
-              <span class="tag">720p · 5.4MB</span>
             </div>
           </div>
         </div>
@@ -2407,6 +2577,202 @@
 
         <div class="stories-more">
           <a href="board.html" class="btn btn-secondary">전체 작업 후기·게시판 보기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CUSTOMER REVIEWS</span>
+          <h2 class="section-title">숨고 실제 고객님 리뷰</h2>
+          <p class="section-sub">숨고 프로필에 공개된 실제 리뷰 11건을 원문 그대로 담았습니다. 별점 5.0 · 리뷰 11건 · 고용 12건.</p>
+        </div>
+
+        <div class="review-summary">
+          <div class="review-score">5.0 <span>/ 5.0</span></div>
+          <div class="review-summary-stars" aria-hidden="true">★★★★★</div>
+          <div class="review-summary-text">숨고 리뷰 11건 전체 · 고객들이 많이 선택한 고수 특징</div>
+          <div class="review-keywords"><span class="tag">결과물 완성도가 높아요 9</span><span class="tag">응대가 친절해요 9</span><span class="tag">상담이 자세해요 7</span><span class="tag">가격 대비 만족스러워요 6</span></div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">이제 신생아가 태어나서 가구 청소를 안 한 지도 오래됐고, 한번 제대로 청소를 맡기고 싶던 차에 케어리스트를 알게되었습니다.
+
+쇼파, 의자, 매트리스 청소를 맡겼는데, 처음 클리닝 문의를 했을 때 대표님의 친절함에 한번 놀랐고, 실제 클리닝을 맡겼을 때는 사장님의 꼼꼼함과 섬세함에 두번 놀랐습니다.
+
+다음번에도 클리닝을 맡길 일이 생긴다면 한 순간의 고민도 없이 무조건 케어리스트에 맡길 생각입니다.
+
+처음 문의부터 마지막 마무리까지 너무 만족스러웠습니다. 대표님 정말 감사합니다!또 뵐게요!!</p>
+            <div class="review-tags"><span class="tag">가구 청소</span><span class="tag">매트리스</span><span class="tag">소파</span><span class="tag">의자</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">정</span>
+              <span class="review-author">정**</span>
+              <span class="review-date">1주 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">작년 9월에 이사오면서 구매한 쇼파라 사용한지 1년3개월 정도됬어요. 겉으로 보기에는 깨끗해보여도, 보이지 않는 진드기나 먼지들이 있을거 같아서 소파 청소 한번 맡겼어요~! 고수님의 빠른 응답+ 친절한 상담 후
+에 바로 예약 일정을 잡았어요~! 광주 임산부 가사지원 서비스에 필요한 서류도 잘 챙겨주셨어요. 오셔서 꼼꼼하게 소파 습식+건식 청소를 해주셨고, 1차 작업 후에 오염물질을 확인시켜주셨어요. 한번 더 물청소를 해주신 다음 마무리로 피톤치드도 뿌려주셨어요~! 작업 진행 상황도 잘 설명해주시고, 마무리한 후에 사용 방법도 친절하게 설명 해주셨어요~~!4-5시간 잘 말려서 사용할게요~! 좋은 서비스 감사합니다!!:)</p>
+            <div class="review-tags"><span class="tag">소파 청소</span><span class="tag">천(패브릭) 소파</span><span class="tag">4인용</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">B</span>
+              <span class="review-author">B**</span>
+              <span class="review-date">2주 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">친절하시고 꼼꼼히 잘해주셔서 만족합니다!</p>
+            <div class="review-tags"><span class="tag">소파 청소</span><span class="tag">천(패브릭) 소파</span><span class="tag">4인용</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">김</span>
+              <span class="review-author">김**</span>
+              <span class="review-date">3주 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">다른 업체보다 견적 금액이 조금 더 나가서 처음엔 고민했지만, 저렴한 곳에서 대충 처리하는 것보다 비용을 좀 더 들이더라도 꼼꼼하게 신경 써주실 것 같아 이곳으로 결정했습니다.
+
+결과는 대만족입니다! 카펫에 흘렸던 커피 자국은 물론이고, 아이들이 초콜릿을 먹다 흘린 얼룩 생활얼룩까지 흔적도 없이 깨끗하게 지워져서 왔네요.
+
+배송될 때 돌돌 말려서 온 상태라 지금은 조금 구깃하게 왔지만, 하루 정도 지나면 금방 쫙 펴질 것 같습니다.
+
+무엇보다 예전에 다른 곳에 세탁을 맡겼을 때는 덜 마른 듯한 꿉꿉한 냄새와 먼지 냄새가 오히려 더 배어와서 정말 실망했었는데, 이번에는 그런 불쾌한 냄새가 전혀 없이 산뜻하고 깨끗하게 건조되어 와서 너무 기분이 좋습니다.
+
+냄새에 민감한 냥이들~~카페트펴자마자 누웠어요ㅎㅎ
+
+돈이 아깝지 않은 퀄리티라 다음번 세탁할 때도 믿고 다시 맡길 생각입니다!</p>
+            <div class="review-tags"><span class="tag">카페트 청소</span><span class="tag">냄새 제거</span><span class="tag">소독</span><span class="tag">얼룩 제거</span><span class="tag">가정집</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">최</span>
+              <span class="review-author">최**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">상담 받아보고 믿음직스러워 소파,메트리스,패브릭 의자 전부 맡곁는데 기대이상으로만족스럽습니다.</p>
+            <div class="review-tags"><span class="tag">소파 청소</span><span class="tag">천(패브릭) 소파</span><span class="tag">4인용</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">필</span>
+              <span class="review-author">필**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">늦은시간에도 열심히 작업해주시고 퀄리티도 대만족입니다. 사장님과 직원분 모두 인상도 좋고 친절해요</p>
+            <div class="review-tags"><span class="tag">가구 청소</span><span class="tag">의자</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">김</span>
+              <span class="review-author">김**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">좋아요 친절하시고 만족스럽네요</p>
+            <div class="review-tags"><span class="tag">소파 청소</span><span class="tag">천(패브릭) 소파</span><span class="tag">5인용</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">석</span>
+              <span class="review-author">석**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">페브릭3인용 작업전을 못찍었지만~~~작업진행중과 후의사진... 묵은때가 많이 있었고 커피먹다 흘린 자국.. 항상그자리만 앉았던 찌든때 ~~~~완전 깔끔해졌어요 새거처럼은 아니지만 완전 좋아요 살균소독 까지 완벽하네요. 퇴근후 남편이 너무 환해졌다면서 깨끗하데요.... 쇼파청소하길 잘했나봐요</p>
+            <div class="review-tags"><span class="tag">소파 청소</span><span class="tag">천(패브릭) 소파</span><span class="tag">3인용</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">H</span>
+              <span class="review-author">h**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">버리려다가 지인이 쓴다길래 급하게 의뢰드렸어요 .새벽까지 답변을 해주셨고 몇시간뒤 당일 오전에 바로 와주셨습니다! 남편이 작업 진행을 봤는데 엄청 꼼꼼하시대요 젊은 사장님이라시던데 다른곳에 비해 가격도 저렴하고 이렇게 해서 남는게 있을까라고 까지 하더라고요 ㅎㅎ 너무 좋은 전문업체 알아놔서 좋아요 추후에도 계속 이용할꺼고 지인들한테 소개 많이 시킬께요 !리뷰가 없어서 속는셈치고 신청한건데 너무너무너무 만족합니다! 이럴 줄 알았으면 쇼파도 안버리고 맞길걸 그랬어요 😂 젊은 사장님 번창하세요~!!!!!</p>
+            <div class="review-tags"><span class="tag">가구 청소</span><span class="tag">의자</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">쪼</span>
+              <span class="review-author">쪼**</span>
+              <span class="review-date">1달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">수많은 견적 속에서 청소에 대한 진심이 전해져 선택했는데, 정말 대만족입니다! 클리닝 중 추가 약품 사용과 소파 크기에 대한 부분을 클리닝에 열중하시느라 미리 고지하지 못했다며 쿨하게 조율해 주시는 모습에서 사장님의 진실된 성품이 느껴졌습니다.
+
+자외선 살균부터 건식, 습식, 피톤치드, 살균수 분무까지 이어지는 5단계의 꼼꼼한 케어 과정은 물론, 작업 전후 사진도 상세히 공유해 주셔서 믿음이 갔습니다.
+
+특히 작업 후 집에 부재중이었던 저를 위해 환기 방법과 선풍기·제습기를 활용한 건조 팁, 가구가 마르기 전 비비거나 문지르지 않아야 한다는 주의사항까지 문자로 세심하게 짚어주셔서 큰 감동을 받았습니다.
+
+등받이 상태가 안 좋은 부분까지 미리 파악하시고 최대한 피해서 안전하게 작업해 주시는 프로페셔널함에 엄지가 저절로 올라갔습니다.
+
+그리고 거실과 테라스 상부 옷걸이대까지 소파와 쿠션을 완벽하게 정리해 주신 배려에 오히려 제가 큰 위로와 자극을 받았습니다.
+
+실력과 인성 모두 완벽하신 케어리스트님이십니다!
+
+소파 클리닝 고민하시는 분들께 두 번, 세 번 추천드립니다. 사장님, 앞으로도 대박 나시고 늘 번창하시기를 진심으로 응원합니다! 감사합니다!</p>
+            <div class="review-tags"><span class="tag">소파 청소</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">사</span>
+              <span class="review-author">사**</span>
+              <span class="review-date">2달 전</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+              <span class="review-rating">5.0</span>
+            </div>
+            <p class="review-text">솔직히 리뷰가 없어서 안하려고 했는데 하길 잘했습니다 일단 상담과정에서 기계적이지않고 제 상황을 정확히 파악하시려 이것저것 물어보시길래 맡겨보게 되었습니다 작업도 어찌나 꼼꼼하게 하시던지..소파는 외출복 실내복을 둘 다 입고도 앉는 곳이라 그런지 실내복만 입고 눕는 침대보다 어두운 색으로 떼자국?같은 것이 있어 보기 싫었는데 소파의 원래 색을 되찾아주셨어요ㅋㅋㅋ 돈만 벌려고하시는게 아니라 청소에 진심인 분 같아요 돈쭐나세요 답장이 빠르셔서 나중에 급하게 음식흘렸을 때 또 연락드리려구요 사장님 감사합니다</p>
+            <div class="review-tags"><span class="tag">소파 청소</span></div>
+            <div class="review-foot">
+              <span class="review-avatar" aria-hidden="true">박</span>
+              <span class="review-author">박**</span>
+              <span class="review-date">2달 전</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews-more">
+          <a href="https://www.soomgo.com/profile/users/11747616" class="btn btn-primary" target="_blank" rel="noopener">숨고에서 전체 리뷰 보기 →</a>
         </div>
       </div>
     </section>

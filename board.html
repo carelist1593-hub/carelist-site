@@ -204,12 +204,12 @@
     }
 
     .nav-links {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 4px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
 
@@ -218,7 +218,7 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 8px 11px;
       border-radius: 999px;
       transition: color 0.16s ease, background 0.16s ease;
     }
@@ -231,25 +231,49 @@
     .nav-links a[aria-current="page"] {
       color: var(--accent-dark);
       background: var(--accent-soft);
+      font-weight: 600;
     }
 
-    @media (max-width: 640px) {
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .brand-en { display: none; }
+      .nav-links {
+        gap: 0;
+        font-size: 0.8rem;
+      }
+      .nav-links a {
+        padding: 8px 7px;
+      }
+    }
+
+    /* 좁은 화면에서는 index.html과 같은 메뉴를 가로 스크롤 한 줄로 유지 */
+    @media (max-width: 859px) {
       .topbar-inner {
         padding-top: 10px;
         padding-bottom: 4px;
       }
       .nav-links {
+        display: flex;
         order: 3;
         width: 100%;
         gap: 2px;
         border-top: 1px solid var(--line-soft);
         padding-top: 2px;
-        font-size: 0.86rem;
+        font-size: 0.84rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
+      .nav-links::-webkit-scrollbar { display: none; }
       .nav-links a {
-        flex: 1;
+        flex: 0 0 auto;
         min-height: 42px;
-        padding: 6px 4px;
+        padding: 6px 10px;
       }
     }
 
@@ -1008,9 +1032,14 @@
         케어리스트 <span class="brand-en">CARELIST</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="index.html">홈</a>
-        <a href="board.html" aria-current="page">게시판</a>
+        <a href="index.html#care-methods">건식·습식</a>
+        <a href="index.html#process">케어 공정</a>
+        <a href="index.html#gallery">Before/After</a>
         <a href="index.html#pricing">가격표</a>
+        <a href="index.html#reviews">리뷰</a>
+        <a href="index.html#stories">현장 이야기</a>
+        <a href="board.html" aria-current="page">게시판</a>
+        <a href="index.html#inquiry">예약·문의</a>
       </nav>
       <a href="tel:01056423554" class="btn btn-primary btn-sm">전화 문의</a>
     </div>
