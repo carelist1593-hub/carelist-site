@@ -269,9 +269,16 @@
       background: var(--accent-soft);
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 1021px) {
       .nav-links {
         display: flex;
+      }
+    }
+
+    /* 모바일·태블릿: 2줄 헤더(브랜드 줄 + 스크롤 탭 바) 높이에 맞춰 앵커 위치 보정 */
+    @media (max-width: 1020px) {
+      html {
+        scroll-padding-top: 122px;
       }
     }
 
@@ -304,30 +311,73 @@
       }
     }
 
-    /* 모바일(좁은 화면)에서는 헤더에 게시판 바로가기 하나만 노출 */
-    .nav-board-mobile {
+    /* 모바일·태블릿(<=1020px): 헤더 아래 얇은 가로 스크롤 탭 바 (8개 메뉴 전부) */
+    .nav-scroll {
       display: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 10px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink-muted);
+      position: relative;
+    }
+
+    .nav-scroll::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 36px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.96) 85%, #FFFFFF 100%);
+      pointer-events: none;
+    }
+
+    .nav-scroll-track {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      padding: 0 44px 0 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
       white-space: nowrap;
-      transition: color 0.16s ease, background 0.16s ease;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overscroll-behavior-x: contain;
     }
 
-    .nav-board-mobile:hover {
+    .nav-scroll-track::-webkit-scrollbar { display: none; }
+
+    .nav-scroll-track a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 1px 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-scroll-track a:hover,
+    .nav-scroll-track a:focus-visible {
       color: var(--accent-dark);
-      background: var(--accent-soft);
     }
 
-    @media (max-width: 859px) {
-      .nav-board-mobile {
-        display: inline-flex;
-        margin-left: auto;
+    .nav-scroll-track a[aria-current="page"] {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 1020px) {
+      .nav-scroll {
+        display: block;
+        border-top: 1px solid rgba(222, 233, 230, 0.85);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1020px) {
+      .nav-scroll-track {
+        padding-left: 40px;
       }
     }
 
@@ -2431,9 +2481,20 @@
         <a href="board.html">게시판</a>
         <a href="#inquiry">예약·문의</a>
       </nav>
-      <a href="board.html" class="nav-board-mobile">게시판</a>
       <a href="tel:01056423554" class="btn btn-primary btn-sm" style="display:inline-flex;align-items:center;gap:6px;color:#FFFFFF;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;flex-shrink:0;display:block" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> 전화 문의</a>
     </div>
+    <nav class="nav-scroll" aria-label="주요 메뉴 (모바일·태블릿)">
+      <div class="nav-scroll-track">
+        <a href="#care-methods">건식·습식</a>
+        <a href="#process">케어 공정</a>
+        <a href="#gallery">Before/After</a>
+        <a href="#pricing">가격표</a>
+        <a href="#reviews">리뷰</a>
+        <a href="#stories">현장 이야기</a>
+        <a href="board.html">게시판</a>
+        <a href="#inquiry">예약·문의</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
