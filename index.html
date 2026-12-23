@@ -638,6 +638,7 @@
       line-height: 1.28;
       color: var(--ink);
       word-break: keep-all;
+      text-wrap: balance;
     }
 
     .section-sub {
@@ -646,6 +647,7 @@
       font-size: 0.98rem;
       line-height: 1.72;
       word-break: keep-all;
+      text-wrap: balance;
     }
 
     /* Segmented Tabs */
@@ -1434,6 +1436,7 @@
       font-size: 0.95rem;
       line-height: 1.72;
       word-break: keep-all;
+      text-wrap: pretty;
     }
 
     .video-tags {
@@ -1506,6 +1509,7 @@
       color: var(--ink-muted);
       line-height: 1.7;
       word-break: keep-all;
+      text-wrap: pretty;
     }
 
     .story-more {
@@ -1551,6 +1555,7 @@
       color: var(--ink-muted);
       word-break: keep-all;
       line-height: 1.76;
+      text-wrap: pretty;
     }
 
     .story-full p strong {
@@ -2384,7 +2389,7 @@
 
         <div class="video-wrap">
           <div class="phone-frame" id="videoFrame">
-            <video id="fieldVideo" src="field-video.mp4" poster="field-video-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
+            <video id="fieldVideo" src="field-video.mp4" poster="field-video-poster.jpg" controls playsinline preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
             <div class="video-fallback" id="videoFallback" hidden>
               <img src="field-video-poster.jpg" alt="광주 북구 동림동 매트리스 클리닝 현장 영상 포스터" loading="lazy" decoding="async" />
               <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2411,7 +2416,7 @@
         <div class="section-head">
           <span class="section-kicker">FIELD STORIES</span>
           <h2 class="section-title">현장 케어 스토리</h2>
-          <p class="section-sub">직접 방문한 광주 곳곳의 작업 이야기를 따뜻한 시선으로 담았습니다. 오늘도 고객님 댁에 다녀온 진짜 기록입니다.</p>
+          <p class="section-sub">직접 방문한 광주 곳곳의 작업 이야기를 따뜻한 시선으로 담았습니다. 오늘도 고객님 댁에 다녀온 진짜&nbsp;기록입니다.</p>
         </div>
 
         <div class="stories-grid">
@@ -2943,7 +2948,7 @@
     </div>
   </footer>
 
-  <script src="board-config.js"></script>
+  <script src="board-config.js?v=20261223"></script>
   <script src="site-config.js"></script>
   <script>
     const MODE_DATA = {
