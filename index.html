@@ -1572,21 +1572,82 @@
 
     .video-frame {
       position: relative;
+      aspect-ratio: 9 / 16;
       border-radius: 30px;
       overflow: hidden;
       border: 1px solid var(--line);
       box-shadow: var(--shadow-sm);
-      background: #0E1715;
+      background: #111111;
+      isolation: isolate;
+      transform: translateZ(0);
     }
 
     .video-frame video {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      object-fit: contain;
-      background: #0E1715;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #111111;
       border-radius: 29px;
+    }
+
+    /* 재생 전에는 네이티브 controls를 켜지 않고, 정중앙 커스텀 재생 버튼만 표시
+       (Chrome Android에서 재생 전 기본 재생 버튼이 왼쪽으로 잘려 보이는 버그 방지) */
+    .fv-play-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(10, 22, 19, 0.58);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fv-play-overlay svg {
+      width: 28px;
+      height: 28px;
+      margin-left: 4px;
+      fill: #FFFFFF;
+      display: block;
+      pointer-events: none;
+    }
+
+    .fv-play-overlay:hover {
+      background: rgba(10, 22, 19, 0.72);
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    .fv-play-overlay:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    .fv-play-overlay:focus-visible {
+      outline: 2px solid #34C7AB;
+      outline-offset: 3px;
+    }
+
+    .video-frame.is-playing .fv-play-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .video-frame.is-fallback .fv-play-overlay {
+      display: none;
     }
 
     .video-fallback {
@@ -2741,7 +2802,8 @@
               <div class="video-track" id="videoTrack" role="group" aria-roledescription="carousel" aria-label="현장 작업 영상 8개" tabindex="0">
             <article class="video-slide" data-index="0" data-title="광주 북구 동림동 · 매트리스 클리닝 현장" data-desc="침대를 분해한 뒤 매트리스 전용 장비로 먼지를 흡입하고, 깊은 곳의 찌든 때를 온수로 습식 추출해 뽀송하게 마무리한 현장입니다. 매트리스뿐 아니라 침대 프레임까지 꼼꼼하게 케어했어요." data-tags="북구 동림동|매트리스|건식+습식">
               <div class="video-frame">
-                <video src="field-video.mp4" poster="field-video-poster.jpg" controls playsinline preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
+                <video src="field-video.mp4" poster="field-video-poster.jpg" playsinline preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="field-video-poster.jpg" alt="광주 북구 동림동 매트리스 클리닝 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.0" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2750,7 +2812,8 @@
             </article>
             <article class="video-slide" data-index="1" data-title="전남 광주 북구 중흥동 · 신생아 맞이 홈 케어" data-desc="신생아를 맞이하는 전남 광주 북구 중흥동 댁에 직접 방문해 침대·매트리스 홈 케어를 진행한 현장입니다." data-tags="북구 중흥동|신생아 맞이 홈 케어|침대·매트리스">
               <div class="video-frame">
-                <video src="videos/01-jungheung-newborn.mp4" poster="videos/01-jungheung-newborn.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상"></video>
+                <video src="videos/01-jungheung-newborn.mp4" poster="videos/01-jungheung-newborn.jpg" playsinline preload="metadata" aria-label="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/01-jungheung-newborn.jpg" alt="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.1" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2759,7 +2822,8 @@
             </article>
             <article class="video-slide" data-index="2" data-title="피톤치드 연무 소독" data-desc="하얗게 피어오르는 피톤치드 연무가 가구 틈새와 패브릭 깊은 곳까지 스며들어 항균·탈취 마무리를 하는 과정입니다." data-tags="피톤치드|연무 소독|살균">
               <div class="video-frame">
-                <video src="videos/03-phytocide-fogging.mp4" poster="videos/03-phytocide-fogging.jpg" controls playsinline preload="metadata" aria-label="피톤치드 연무 소독 과정 영상"></video>
+                <video src="videos/03-phytocide-fogging.mp4" poster="videos/03-phytocide-fogging.jpg" playsinline preload="metadata" aria-label="피톤치드 연무 소독 과정 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/03-phytocide-fogging.jpg" alt="피톤치드 연무 소독 과정 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.2" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2768,7 +2832,8 @@
             </article>
             <article class="video-slide" data-index="3" data-title="광주 서구 쌍촌동 · 2인용 패브릭 소파 청소" data-desc="10평대 빌라의 2인용 패브릭 소파를 건식+습식으로 케어하고 살균 소독·피톤치드 연무로 마무리한 현장입니다." data-tags="서구 쌍촌동|2인 소파|건식+습식">
               <div class="video-frame">
-                <video src="videos/04-ssangchon-2seat-sofa.mp4" poster="videos/04-ssangchon-2seat-sofa.jpg" controls playsinline preload="metadata" aria-label="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상"></video>
+                <video src="videos/04-ssangchon-2seat-sofa.mp4" poster="videos/04-ssangchon-2seat-sofa.jpg" playsinline preload="metadata" aria-label="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/04-ssangchon-2seat-sofa.jpg" alt="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.3" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2777,7 +2842,8 @@
             </article>
             <article class="video-slide" data-index="4" data-title="전남광주 서구 · 2인용 패브릭 소파 청소" data-desc="서구 10평대 2인용 패브릭 소파를 건식+습식으로 세척하고 마지막에 살균 소독까지 마무리한 현장입니다." data-tags="서구|2인 소파|살균 소독">
               <div class="video-frame">
-                <video src="videos/12-seogu-2seat-sofa.mp4" poster="videos/12-seogu-2seat-sofa.jpg" controls playsinline preload="metadata" aria-label="전남광주 서구 2인용 패브릭 소파 청소 현장 영상"></video>
+                <video src="videos/12-seogu-2seat-sofa.mp4" poster="videos/12-seogu-2seat-sofa.jpg" playsinline preload="metadata" aria-label="전남광주 서구 2인용 패브릭 소파 청소 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/12-seogu-2seat-sofa.jpg" alt="전남광주 서구 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.4" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2786,7 +2852,8 @@
             </article>
             <article class="video-slide" data-index="5" data-title="자외선(UV) 살균" data-desc="화학 약품을 사용하지 않고 빛을 이용해 미생물을 불활성화하는 친환경 위생 관리 과정입니다." data-tags="UV 살균|친환경|위생 관리">
               <div class="video-frame">
-                <video src="videos/14-uv-sterilization.mp4" poster="videos/14-uv-sterilization.jpg" controls playsinline preload="metadata" aria-label="자외선(UV) 살균 과정 영상"></video>
+                <video src="videos/14-uv-sterilization.mp4" poster="videos/14-uv-sterilization.jpg" playsinline preload="metadata" aria-label="자외선(UV) 살균 과정 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/14-uv-sterilization.jpg" alt="자외선(UV) 살균 과정 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.5" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2795,7 +2862,8 @@
             </article>
             <article class="video-slide" data-index="6" data-title="전남 광주 북구 · 패브릭 의자 4개 작업 완료" data-desc="5년 사용한 얼룩진 패브릭 의자 4개를 케어해 원래의 색을 되찾아 드린 현장입니다." data-tags="북구|패브릭 의자 4개|얼룩 제거">
               <div class="video-frame">
-                <video src="videos/15-bukgu-fabric-chairs-x4.mp4" poster="videos/15-bukgu-fabric-chairs-x4.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 4개 작업 현장 영상"></video>
+                <video src="videos/15-bukgu-fabric-chairs-x4.mp4" poster="videos/15-bukgu-fabric-chairs-x4.jpg" playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 4개 작업 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/15-bukgu-fabric-chairs-x4.jpg" alt="전남 광주 북구 패브릭 의자 4개 작업 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.6" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -2804,7 +2872,8 @@
             </article>
             <article class="video-slide" data-index="7" data-title="전남 광주 북구 · 패브릭 의자 케어" data-desc="5년 사용한 의자 속 깊은 곳에서 나온 오수까지 확인할 수 있는 패브릭 의자 케어 현장입니다." data-tags="북구|패브릭 의자|습식 오수">
               <div class="video-frame">
-                <video src="videos/17-bukgu-fabric-chair-water.mp4" poster="videos/17-bukgu-fabric-chair-water.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 케어 현장 영상"></video>
+                <video src="videos/17-bukgu-fabric-chair-water.mp4" poster="videos/17-bukgu-fabric-chair-water.jpg" playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 케어 현장 영상"></video>
+                <button type="button" class="fv-play-overlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
                 <div class="video-fallback" hidden>
                   <img src="videos/17-bukgu-fabric-chair-water.jpg" alt="전남 광주 북구 패브릭 의자 케어 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.7" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
@@ -3636,6 +3705,12 @@
       const slides = Array.prototype.slice.call(track.querySelectorAll('.video-slide'));
       if (!slides.length) return;
       const videos = slides.map(s => s.querySelector('video'));
+      const playOverlays = slides.map(s => s.querySelector('.fv-play-overlay'));
+
+      function setFramePlaying(video, playing) {
+        const frame = video && video.closest ? video.closest('.video-frame') : null;
+        if (frame) frame.classList.toggle('is-playing', !!playing);
+      }
       const prevBtn = document.getElementById('videoPrev');
       const nextBtn = document.getElementById('videoNext');
       const dotsWrap = document.getElementById('videoDots');
@@ -3665,7 +3740,12 @@
       function pauseOthers(keepIndex) {
         videos.forEach((v, i) => {
           if (!v) return;
-          if (i !== keepIndex && !v.paused) v.pause();
+          if (i !== keepIndex) {
+            if (!v.paused) v.pause();
+            // 다른 슬라이드로 넘어가면 네이티브 컨트롤을 내려 두어 재생 전 깨진 기본 버튼이 남지 않게 함
+            if (v.controls) v.controls = false;
+            setFramePlaying(v, false);
+          }
         });
       }
 
@@ -3727,12 +3807,25 @@
       }
       track.addEventListener('scroll', onScroll, { passive: true });
 
-      // 다른 영상이 재생되기 시작하면 이전 영상은 자동으로 멈춤
-      videos.forEach(v => {
+      // 커스텀 재생 버튼 → 그때 네이티브 controls를 켜고 재생 / 재생 중엔 버튼 숨김, 멈추면 다시 표시
+      videos.forEach((v, i) => {
         if (!v) return;
+        const ovBtn = playOverlays[i];
+        if (ovBtn) {
+          ovBtn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            v.controls = true;
+            const p = v.play();
+            if (p && p.catch) p.catch(() => { setFramePlaying(v, false); });
+          });
+        }
         v.addEventListener('play', () => {
+          setFramePlaying(v, true);
           videos.forEach(other => { if (other && other !== v && !other.paused) other.pause(); });
         });
+        v.addEventListener('pause', () => setFramePlaying(v, false));
+        v.addEventListener('ended', () => setFramePlaying(v, false));
       });
 
       if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
@@ -3758,6 +3851,8 @@
           slide.setAttribute('data-fallback', '1');
           video.hidden = true;
           fallback.hidden = false;
+          const frame = video.closest ? video.closest('.video-frame') : null;
+          if (frame) frame.classList.add('is-fallback');
         };
         video.addEventListener('error', showFallback);
         window.setTimeout(() => {
