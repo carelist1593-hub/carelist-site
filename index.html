@@ -1498,7 +1498,8 @@
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
-      padding: 8px 0 22px;
+      /* 좌우 11% 패딩 → 활성 영상이 항상 정중앙, 양옆에 이전·다음 영상이 대칭으로 살짝 보임 */
+      padding: 8px 11% 12px;
       margin: 0;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -1516,13 +1517,19 @@
     }
 
     .video-slide {
-      flex: 0 0 78%;
+      flex: 0 0 100%;
       min-width: 0;
-      scroll-snap-align: start;
+      scroll-snap-align: center;
       scroll-snap-stop: always;
     }
 
     @media (min-width: 880px) {
+      .video-track {
+        /* 데스크톱(스테이지 400px, 슬라이드 320px): 좌우 (400-320)/2 = 40px */
+        padding-left: calc((100% - 320px) / 2);
+        padding-right: calc((100% - 320px) / 2);
+      }
+
       .video-slide {
         flex-basis: 320px;
       }
@@ -1568,66 +1575,73 @@
       word-break: keep-all;
     }
 
-    .video-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 2;
-      width: 42px;
-      height: 42px;
+    .video-bar {
       display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .video-nav {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 600;
       line-height: 1;
-      box-shadow: 0 8px 20px -8px rgba(10, 62, 52, 0.28), 0 1px 3px rgba(10, 62, 52, 0.08);
+      box-shadow: 0 1px 3px rgba(10, 62, 52, 0.08);
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
       -webkit-tap-highlight-color: transparent;
+      padding: 0;
     }
 
     .video-nav:hover {
       background: var(--accent-soft);
       color: var(--accent-dark);
+      border-color: #BFDCD4;
     }
 
     .video-nav:active {
-      transform: translateY(-50%) scale(0.94);
+      transform: scale(0.94);
     }
 
-    .video-nav.prev { left: 6px; }
-    .video-nav.next { right: 6px; }
-
-    .video-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 2px;
+    .video-nav:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .video-dots {
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       align-items: center;
-      gap: 2px;
-      flex-wrap: wrap;
-      margin-left: -4px;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: nowrap;
     }
 
     .video-dot {
       position: relative;
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 28px;
       padding: 0;
       border: 0;
       background: transparent;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+      flex: 0 0 auto;
+    }
+
+    @media (min-width: 430px) {
+      .video-dot { width: 26px; }
     }
 
     .video-dot::before {
@@ -1660,6 +1674,7 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--ink-muted);
+      margin-left: 2px;
     }
 
     .video-copy h3 {
@@ -2693,7 +2708,7 @@
               <div class="video-frame">
                 <video src="field-video.mp4" poster="field-video-poster.jpg" controls playsinline preload="metadata" aria-label="광주 북구 동림동 매트리스 클리닝 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="field-video-poster.jpg" alt="광주 북구 동림동 매트리스 클리닝 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.0">
+                  <img src="field-video-poster.jpg" alt="광주 북구 동림동 매트리스 클리닝 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.0" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2702,7 +2717,7 @@
               <div class="video-frame">
                 <video src="videos/01-jungheung-newborn.mp4" poster="videos/01-jungheung-newborn.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/01-jungheung-newborn.jpg" alt="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.1">
+                  <img src="videos/01-jungheung-newborn.jpg" alt="전남 광주 북구 중흥동 신생아 맞이 홈 케어 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.1" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2711,7 +2726,7 @@
               <div class="video-frame">
                 <video src="videos/03-phytocide-fogging.mp4" poster="videos/03-phytocide-fogging.jpg" controls playsinline preload="metadata" aria-label="피톤치드 연무 소독 과정 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/03-phytocide-fogging.jpg" alt="피톤치드 연무 소독 과정 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.2">
+                  <img src="videos/03-phytocide-fogging.jpg" alt="피톤치드 연무 소독 과정 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.2" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2720,7 +2735,7 @@
               <div class="video-frame">
                 <video src="videos/04-ssangchon-2seat-sofa.mp4" poster="videos/04-ssangchon-2seat-sofa.jpg" controls playsinline preload="metadata" aria-label="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/04-ssangchon-2seat-sofa.jpg" alt="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.3">
+                  <img src="videos/04-ssangchon-2seat-sofa.jpg" alt="광주 서구 쌍촌동 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.3" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2729,7 +2744,7 @@
               <div class="video-frame">
                 <video src="videos/12-seogu-2seat-sofa.mp4" poster="videos/12-seogu-2seat-sofa.jpg" controls playsinline preload="metadata" aria-label="전남광주 서구 2인용 패브릭 소파 청소 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/12-seogu-2seat-sofa.jpg" alt="전남광주 서구 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.4">
+                  <img src="videos/12-seogu-2seat-sofa.jpg" alt="전남광주 서구 2인용 패브릭 소파 청소 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.4" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2738,7 +2753,7 @@
               <div class="video-frame">
                 <video src="videos/14-uv-sterilization.mp4" poster="videos/14-uv-sterilization.jpg" controls playsinline preload="metadata" aria-label="자외선(UV) 살균 과정 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/14-uv-sterilization.jpg" alt="자외선(UV) 살균 과정 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.5">
+                  <img src="videos/14-uv-sterilization.jpg" alt="자외선(UV) 살균 과정 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.5" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2747,7 +2762,7 @@
               <div class="video-frame">
                 <video src="videos/15-bukgu-fabric-chairs-x4.mp4" poster="videos/15-bukgu-fabric-chairs-x4.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 4개 작업 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/15-bukgu-fabric-chairs-x4.jpg" alt="전남 광주 북구 패브릭 의자 4개 작업 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.6">
+                  <img src="videos/15-bukgu-fabric-chairs-x4.jpg" alt="전남 광주 북구 패브릭 의자 4개 작업 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.6" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
@@ -2756,17 +2771,17 @@
               <div class="video-frame">
                 <video src="videos/17-bukgu-fabric-chair-water.mp4" poster="videos/17-bukgu-fabric-chair-water.jpg" controls playsinline preload="metadata" aria-label="전남 광주 북구 패브릭 의자 케어 현장 영상"></video>
                 <div class="video-fallback" hidden>
-                  <img src="videos/17-bukgu-fabric-chair-water.jpg" alt="전남 광주 북구 패브릭 의자 케어 현장 영상 포스터" loading="lazy" decoding="async" / data-edit-img="img.video.7">
+                  <img src="videos/17-bukgu-fabric-chair-water.jpg" alt="전남 광주 북구 패브릭 의자 케어 현장 영상 포스터" loading="lazy" decoding="async" data-edit-img="img.video.7" />
                   <p>영상은 케어리스트 홈페이지(care-list.com)에서 재생됩니다.</p>
                 </div>
               </div>
             </article>
               </div>
-              <button type="button" class="video-nav prev" id="videoPrev" aria-label="이전 영상">‹</button>
-              <button type="button" class="video-nav next" id="videoNext" aria-label="다음 영상">›</button>
             </div>
             <div class="video-bar">
+              <button type="button" class="video-nav prev" id="videoPrev" aria-label="이전 영상">‹</button>
               <div class="video-dots" id="videoDots" aria-label="영상 선택"></div>
+              <button type="button" class="video-nav next" id="videoNext" aria-label="다음 영상">›</button>
               <span class="video-count" id="videoCount">1 / 8</span>
             </div>
           </div>
@@ -3607,7 +3622,9 @@
       function slideStart(i) {
         const r = slides[i].getBoundingClientRect();
         const tr = track.getBoundingClientRect();
-        return Math.max(0, r.left - tr.left + track.scrollLeft);
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const centered = r.left - tr.left + track.scrollLeft + (r.width / 2) - (track.clientWidth / 2);
+        return Math.min(max, Math.max(0, centered));
       }
 
       function pauseOthers(keepIndex) {
