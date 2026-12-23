@@ -535,21 +535,6 @@
       border-left: 1px solid var(--line-soft);
     }
 
-    @media (max-width: 420px) {
-      .trust-item {
-        padding: 18px 6px;
-      }
-      .trust-num {
-        font-size: 1.5rem;
-      }
-      .trust-num.small {
-        font-size: 1.02rem;
-      }
-      .trust-label {
-        font-size: 0.74rem;
-      }
-    }
-
     .trust-num {
       font-family: var(--font-display);
       font-size: 1.72rem;
@@ -571,6 +556,36 @@
       font-size: 0.82rem;
       color: var(--ink-muted);
       word-break: keep-all;
+    }
+
+    @media (max-width: 420px) {
+      .trust-item {
+        padding: 18px 6px;
+      }
+      .trust-num {
+        font-size: 1.5rem;
+      }
+      .trust-num.small {
+        font-size: 1.02rem;
+      }
+      .trust-label {
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .trust-item {
+        padding: 16px 4px;
+      }
+      .trust-num {
+        font-size: 1.3rem;
+      }
+      .trust-num.small {
+        font-size: 0.92rem;
+      }
+      .trust-label {
+        font-size: 0.7rem;
+      }
     }
 
     .trust-foot {
