@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#0B7F6E" />
   <meta name="keywords" content="광주 매트리스 청소, 광주 소파 청소, 광주 카페트 청소, 광주 의자 청소, 패브릭 가구 청소, 건식·습식 케어, 매트리스 청소, 소파 청소, 카페트 청소, 의자 청소, 케어리스트" />
   <meta name="robots" content="index, follow" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <meta name="naver-site-verification" content="ef7573024a11bdb661e7e159021c21fd9ffa1046" />
   <link rel="canonical" href="https://care-list.com/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -80,7 +81,7 @@
     */
 
     :root {
-      color-scheme: light;
+      color-scheme: only light;
       --bg: #FAFBFA;
       --bg-alt: #F3F7F6;
       --surface: #FFFFFF;
@@ -113,11 +114,11 @@
     }
 
     html {
-      color-scheme: light;
+      color-scheme: only light !important;
       scroll-behavior: smooth;
       scroll-padding-top: 78px;
-      background: var(--bg);
-      color: var(--ink);
+      background-color: #FAFBFA;
+      color: #111C1A;
       font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.65;
@@ -127,8 +128,9 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
+      color-scheme: only light !important;
+      background-color: #FAFBFA;
+      color: #111C1A;
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
     }
