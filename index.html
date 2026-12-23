@@ -3699,13 +3699,44 @@
     });
 
     // Field video carousel (#field-video): scroll-snap peek carousel — prev/next, dots, active caption, auto-pause
+    // 첫/마지막 슬라이드에서도 양옆 peek이 끊기지 않도록 양 끝에 앞·뒤 슬라이드 클론을 두고 자연스럽게 순환한다
     (function initFieldVideoCarousel() {
       const track = document.getElementById('videoTrack');
       if (!track) return;
+      const realSlides = Array.prototype.slice.call(track.querySelectorAll('.video-slide'));
+      if (!realSlides.length) return;
+      const total = realSlides.length;
+      const videos = realSlides.map(s => s.querySelector('video'));
+      const playOverlays = realSlides.map(s => s.querySelector('.fv-play-overlay'));
+
+      // 순환용 클론(맨 앞 = 마지막 영상, 맨 뒤 = 첫 영상). 보여주기 전용이라 편집 속성·포커스 대상에서는 제거
+      let offset = 0;
+      if (total > 1) {
+        const cloneLast = realSlides[total - 1].cloneNode(true);
+        const cloneFirst = realSlides[0].cloneNode(true);
+        [[cloneLast, total - 1], [cloneFirst, 0]].forEach(pair => {
+          const clone = pair[0];
+          clone.classList.add('is-clone');
+          clone.setAttribute('data-clone-of', String(pair[1]));
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('[data-edit-key], [data-edit-img]').forEach(el => {
+            el.removeAttribute('data-edit-key');
+            el.removeAttribute('data-edit-img');
+          });
+          clone.querySelectorAll('button, a, [tabindex]').forEach(el => {
+            el.setAttribute('tabindex', '-1');
+            el.setAttribute('aria-hidden', 'true');
+          });
+          const cv = clone.querySelector('video');
+          if (cv) { cv.removeAttribute('controls'); cv.preload = 'none'; }
+        });
+        track.insertBefore(cloneLast, realSlides[0]);
+        track.appendChild(cloneFirst);
+        offset = 1;
+      }
       const slides = Array.prototype.slice.call(track.querySelectorAll('.video-slide'));
-      if (!slides.length) return;
-      const videos = slides.map(s => s.querySelector('video'));
-      const playOverlays = slides.map(s => s.querySelector('.fv-play-overlay'));
+      const domOf = i => i + offset;                                              // 실제 i번 → DOM 위치
+      const realOf = d => (d <= 0 ? total - 1 : (d >= total + 1 ? 0 : d - offset)); // DOM 위치 → 실제 인덱스
 
       function setFramePlaying(video, playing) {
         const frame = video && video.closest ? video.closest('.video-frame') : null;
@@ -3718,23 +3749,33 @@
       const titleEl = document.getElementById('videoTitle');
       const descEl = document.getElementById('videoDesc');
       const tagsEl = document.getElementById('videoTags');
-      const total = slides.length;
       let activeIndex = 0;
       let scrollRaf = 0;
 
       if (dotsWrap) {
-        dotsWrap.innerHTML = slides.map((s, i) => {
+        dotsWrap.innerHTML = realSlides.map((s, i) => {
           const t = (s.getAttribute('data-title') || ('영상 ' + (i + 1))).replace(/"/g, '&quot;').replace(/</g, '&lt;');
           return '<button type="button" class="video-dot" data-index="' + i + '" aria-label="' + (i + 1) + '번 영상: ' + t + '"></button>';
         }).join('');
       }
 
-      function slideStart(i) {
-        const r = slides[i].getBoundingClientRect();
+      // DOM 위치 domIdx 슬라이드를 트랙 정중앙에 두는 scrollLeft
+      function slideStart(domIdx) {
+        const r = slides[domIdx].getBoundingClientRect();
         const tr = track.getBoundingClientRect();
         const max = Math.max(0, track.scrollWidth - track.clientWidth);
         const centered = r.left - tr.left + track.scrollLeft + (r.width / 2) - (track.clientWidth / 2);
         return Math.min(max, Math.max(0, centered));
+      }
+
+      function nearestDom(cur) {
+        let best = 0;
+        let bestDist = Infinity;
+        for (let d = 0; d < slides.length; d++) {
+          const dist = Math.abs(slideStart(d) - cur);
+          if (dist < bestDist) { bestDist = dist; best = d; }
+        }
+        return best;
       }
 
       function pauseOthers(keepIndex) {
@@ -3751,13 +3792,13 @@
 
       function applyActive(i) {
         activeIndex = ((i % total) + total) % total;
-        slides.forEach((s, idx) => s.classList.toggle('is-active', idx === activeIndex));
+        realSlides.forEach((s, idx) => s.classList.toggle('is-active', idx === activeIndex));
         if (dotsWrap) {
           Array.prototype.forEach.call(dotsWrap.children, (dot, idx) => {
             dot.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
           });
         }
-        const slide = slides[activeIndex];
+        const slide = realSlides[activeIndex];
         const title = slide.getAttribute('data-title') || '';
         const desc = slide.getAttribute('data-desc') || '';
         const tags = (slide.getAttribute('data-tags') || '').split('|').filter(Boolean);
@@ -3776,10 +3817,17 @@
       }
 
       function goTo(i) {
+        const prev = activeIndex;
         const idx = ((i % total) + total) % total;
         if (idx !== activeIndex) pauseOthers(idx);
         applyActive(idx);
-        const left = slideStart(idx);
+        // 순환 경계: 첫→마지막은 왼쪽 클론으로, 마지막→첫은 오른쪽 클론으로 짧게 이어서 스크롤한 뒤 settle에서 실제 슬라이드로 바꾼다
+        let target = domOf(idx);
+        if (offset) {
+          if (prev === 0 && idx === total - 1) target = 0;
+          else if (prev === total - 1 && idx === 0) target = total + 1;
+        }
+        const left = slideStart(target);
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce) {
           track.scrollLeft = left;
@@ -3792,20 +3840,36 @@
         if (scrollRaf) return;
         scrollRaf = window.requestAnimationFrame(() => {
           scrollRaf = 0;
-          const cur = track.scrollLeft;
-          let best = 0;
-          let bestDist = Infinity;
-          for (let i = 0; i < total; i++) {
-            const d = Math.abs(slideStart(i) - cur);
-            if (d < bestDist) { bestDist = d; best = i; }
-          }
+          const best = realOf(nearestDom(track.scrollLeft));
           if (best !== activeIndex) {
             pauseOthers(best);
             applyActive(best);
           }
         });
       }
-      track.addEventListener('scroll', onScroll, { passive: true });
+
+      // 클론에서 멈추면 같은 자리의 실제 슬라이드로 소리 없이 바꿔 끼운다 (화면은 그대로)
+      function settle() {
+        const cur = track.scrollLeft;
+        const dom = nearestDom(cur);
+        if ((dom === 0 || dom === total + 1) && Math.abs(slideStart(dom) - cur) < 3) {
+          track.scrollLeft = slideStart(domOf(realOf(dom)));
+        }
+      }
+
+      let settleTimer = 0;
+      track.addEventListener('scroll', () => {
+        onScroll();
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, 160);
+      }, { passive: true });
+
+      // 클론(양옆 peek)을 누르면 그 영상으로 순환
+      if (offset) {
+        [slides[0], slides[slides.length - 1]].forEach(cloneSlide => {
+          cloneSlide.addEventListener('click', () => goTo(realOf(slides.indexOf(cloneSlide))));
+        });
+      }
 
       // 커스텀 재생 버튼 → 그때 네이티브 controls를 켜고 재생 / 재생 중엔 버튼 숨김, 멈추면 다시 표시
       videos.forEach((v, i) => {
@@ -3842,7 +3906,7 @@
       });
 
       // 영상을 불러올 수 없는 환경(미니앱 등 이미지만 전달되는 뷰어)에서는 포스터와 안내 문구로 대체
-      slides.forEach((slide, i) => {
+      realSlides.forEach((slide, i) => {
         const video = videos[i];
         const fallback = slide.querySelector('.video-fallback');
         if (!video || !fallback) return;
@@ -3853,6 +3917,16 @@
           fallback.hidden = false;
           const frame = video.closest ? video.closest('.video-frame') : null;
           if (frame) frame.classList.add('is-fallback');
+          // 같은 영상의 순환용 클론도 포스터로 대체
+          slides.forEach(cl => {
+            if (!cl.classList.contains('is-clone') || cl.getAttribute('data-clone-of') !== String(i)) return;
+            const cv = cl.querySelector('video');
+            const cf = cl.querySelector('.video-fallback');
+            if (cv) cv.hidden = true;
+            if (cf) cf.hidden = false;
+            const cframe = cl.querySelector('.video-frame');
+            if (cframe) cframe.classList.add('is-fallback');
+          });
         };
         video.addEventListener('error', showFallback);
         window.setTimeout(() => {
@@ -3863,11 +3937,11 @@
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
         window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(() => { track.scrollLeft = slideStart(activeIndex); }, 120);
+        resizeTimer = window.setTimeout(() => { track.scrollLeft = slideStart(domOf(activeIndex)); }, 120);
       });
 
       applyActive(0);
-      track.scrollLeft = 0;
+      track.scrollLeft = slideStart(domOf(0));
     })();
 
     // 광주 5개 구 지도: 아래층 polygon과 위층(지시선·점·라벨)을 데이터로 연결해
