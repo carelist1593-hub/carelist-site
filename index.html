@@ -650,13 +650,13 @@
     /* Segmented Tabs */
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       background: #EBF2F0;
       padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      max-width: 460px;
+      max-width: 360px;
     }
 
     .price-tabs {
@@ -1926,7 +1926,6 @@
         <div class="mode-tabs" role="tablist" aria-label="케어 방식 선택">
           <button class="mode-tab" role="tab" aria-selected="true" data-mode="dry">건식 케어</button>
           <button class="mode-tab" role="tab" aria-selected="false" data-mode="wet">습식 케어</button>
-          <button class="mode-tab" role="tab" aria-selected="false" data-mode="both">복합 케어</button>
         </div>
 
         <div class="mode-panel" id="modePanel" role="tabpanel">
@@ -2510,7 +2509,6 @@
               <option value="상담 후 결정">상담 후 추천받고 싶어요</option>
               <option value="건식 케어">건식 케어 (미세먼지·각질 관리)</option>
               <option value="습식 케어">습식 케어 (얼룩·오염 집중 세정)</option>
-              <option value="건식 + 습식 복합 케어">건식 + 습식 복합 케어</option>
             </select>
           </div>
 
@@ -2650,32 +2648,18 @@
       },
       wet: {
         name: "습식 케어",
-        summary: "전용 저자극 세정액으로 섬유 속 찌든 때, 땀, 음료 얼룩, 생활 냄새를 불린 뒤 고압 수분 회수 방식으로 세정합니다.",
+        summary: "전용 저자극 세정액으로 섬유 속 찌든 때, 땀, 음료 얼룩, 생활 냄새를 불린 뒤 고압 수분 회수 방식으로 세정합니다. 습식 케어에는 미세먼지·각질을 먼저 흡입하는 건식 케어가 기본으로 포함됩니다.",
         points: [
+          "건식 케어(미세먼지·각질 흡입)가 기본 포함된 과정",
           "커피·음료·땀 자국 등 생활 오염 집중 관리",
           "고성능 추출 장비로 잔여 세제·오수까지 꼼꼼하게 회수",
           "냄새와 눅눅함이 신경 쓰이는 패브릭 리프레시"
         ],
         meta: [
           ["권장 대상", "얼룩 · 냄새 · 반려동물 흔적"],
-          ["작업 방식", "전용 세정액 · 고압 분사 및 추출"],
+          ["작업 방식", "건식 흡입 포함 · 전용 세정액 고압 분사 및 추출"],
           ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
           ["비용 범위", "소파 2인 70,000원~ · 4인 100,000원 / 매트리스 90,000원~"]
-        ]
-      },
-      both: {
-        name: "건식 + 습식 복합 케어",
-        summary: "건식으로 속 먼지를 먼저 털어낸 뒤 습식 정밀 세정까지 이어가, 위생과 오염 제거 효과를 한 번에 높입니다.",
-        points: [
-          "1차 건식 흡입으로 습식 세정 시 오염 번짐 방지",
-          "오랜 기간 관리하지 못한 매트리스·소파·러그에 적합",
-          "입주·이사·출산 전 대대적인 패브릭 리셋 추천"
-        ],
-        meta: [
-          ["권장 대상", "장기 미관리 · 이사 · 신혼·아기 가정"],
-          ["작업 방식", "건식 딥클린 + 습식 세정 추출"],
-          ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
-          ["비용 안내", "카페트 190×290 150,000원 / 작은 패브릭 의자 1개 20,000원~50,000원 · 게이밍 의자 1대 50,000원"]
         ]
       }
     };
@@ -2866,7 +2850,8 @@
         }
       } catch (_) {}
     }
-    if (localStorage.getItem('carelist_care_type')) careTypeEl.value = localStorage.getItem('carelist_care_type');
+    const savedCareType = localStorage.getItem('carelist_care_type');
+    if (savedCareType && Array.from(careTypeEl.options).some(o => o.value === savedCareType)) careTypeEl.value = savedCareType;
     if (localStorage.getItem('carelist_region')) regionEl.value = localStorage.getItem('carelist_region');
     if (localStorage.getItem('carelist_memo')) memoEl.value = localStorage.getItem('carelist_memo');
 
