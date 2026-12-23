@@ -191,16 +191,21 @@
       object-fit: contain;
     }
 
+    .brand-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-ko {
+      line-height: 1.1;
+    }
+
     .brand-en {
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       color: var(--accent);
-      margin-left: 2px;
-    }
-
-    @media (max-width: 1020px) {
-      .brand-en { display: none; }
     }
 
     .nav-links {
@@ -241,7 +246,20 @@
     }
 
     @media (max-width: 1020px) {
-      .brand-en { display: none; }
+      /* 모바일·태블릿: 로고 옆에 '케어리스트' 바로 아래 'CARELIST' 2줄 배치 */
+      .brand-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        line-height: 1.05;
+      }
+      .brand-en {
+        display: block;
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        margin-top: 2px;
+      }
       .nav-links {
         gap: 0;
         font-size: 0.8rem;
@@ -1083,7 +1101,7 @@
     <div class="container topbar-inner">
       <a href="index.html" class="brand">
         <span class="brand-logo-wrap"><img src="logo-mark.png" alt="케어리스트 로고" /></span>
-        케어리스트 <span class="brand-en">CARELIST</span>
+        <span class="brand-text"><span class="brand-ko">케어리스트</span><span class="brand-en">CARELIST</span></span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="index.html#care-methods">건식·습식</a>
