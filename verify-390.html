@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>390px 모바일 확인용 임시 페이지</title>
+<style>
+  html, body { margin: 0; background: #E9F0EE; }
+  .wrap { display: flex; justify-content: center; padding: 20px 0; }
+  iframe { width: 390px; height: 1500px; border: 0; border-radius: 14px; background: #FFFFFF; box-shadow: 0 10px 30px -18px rgba(0,0,0,0.35); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="mob" src="https://care-list.com/?v=mob390-check-bd640f1" title="390px 모바일 미리보기"></iframe>
+</div>
+<script>
+  var f = document.getElementById('mob');
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        var sec = d.getElementById('field-video');
+        w.scrollTo(0, sec.getBoundingClientRect().top + w.scrollY - 8);
+      } catch (_) {}
+    }, 900);
+  });
+</script>
+</body>
+</html>
