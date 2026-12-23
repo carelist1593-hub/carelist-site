@@ -691,6 +691,8 @@
   }
 
   function showBlocked(reason) {
+    // 비로그인 차단 안내 배너(#cel-blocked)도 스타일이 적용되도록 먼저 주입
+    injectStyle();
     // 실패 시 ?edit=1 을 주소에서 지워 일반 보기로 전환 (편집 UI는 절대 만들지 않음)
     try {
       var u = new URL(location.href);

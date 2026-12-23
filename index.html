@@ -1251,6 +1251,14 @@
       white-space: nowrap;
     }
 
+    /* 건식·습식 두 가격 열을 1:1 균등 폭으로 맞춰 우측 기준선 정돈 */
+    #priceTable th:nth-child(2),
+    #priceTable td:nth-child(2),
+    #priceTable th:nth-child(3),
+    #priceTable td:nth-child(3) {
+      width: 28%;
+    }
+
     .price-table tbody tr {
       transition: background 0.14s ease;
     }
@@ -2004,6 +2012,13 @@
       }
     }
 
+    /* PC: 명함 카드를 넓은 정보 패널에 수직 중앙 정렬 */
+    @media (min-width: 900px) {
+      .contact-grid {
+        align-items: center;
+      }
+    }
+
     .card-preview {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -2034,6 +2049,8 @@
       box-shadow: var(--shadow);
       display: grid;
       gap: 18px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .info-list {
@@ -2049,6 +2066,8 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line-soft);
       font-size: 0.94rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .info-row:last-child {
@@ -2066,6 +2085,7 @@
       font-weight: 700;
       text-align: right;
       word-break: keep-all;
+      min-width: 0;
     }
 
     .info-val a {
@@ -3513,7 +3533,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <div class="footer-brand" data-edit-key="footer.brand">케어리스트 CARELIST</div>
+        <div class="footer-brand"><span class="brand-text"><span class="brand-ko" data-edit-key="footer.brand">케어리스트</span><span class="brand-en" aria-label="CARELIST"><span aria-hidden="true">C</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span><span aria-hidden="true">E</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span></span></span></div>
         <p style="margin-top:6px;" data-edit-key="footer.tagline">당신의 가구를 새것처럼, 건강하게! · 박찬영 대표</p>
         <p style="margin-top:4px;">광주 서구 상무오월로29번길 16-1 · <a href="https://naver.me/5c89IQtg" style="text-decoration:underline;font-weight:600;">네이버 지도</a></p>
         <p style="margin-top:4px;" data-edit-key="footer.region">광주광역시 전 지역 · 매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어</p>
@@ -3558,7 +3578,7 @@
           ["권장 대상", "얼룩 · 냄새 · 반려동물 흔적"],
           ["작업 방식", "건식 흡입 포함 · 전용 세정액 고압 분사 및 추출"],
           ["건조 시간", "소재·환경에 따라 자연 건조 약 5시간"],
-          ["비용 범위", "소파 2인 70,000원~ · 4인 100,000원 / 매트리스 90,000원~"]
+          ["비용 범위", "소파 2인 70,000원~ · 4인 100,000원<br>매트리스 90,000원~"]
         ]
       }
     };
@@ -4338,7 +4358,7 @@
       if (window.__carelistInlineEditorLoaded) return;
       window.__carelistInlineEditorLoaded = true;
       const sc = document.createElement('script');
-      sc.src = 'inline-editor.js?v=20261223';
+      sc.src = 'inline-editor.js?v=20261224';
       sc.async = true;
       sc.onload = function () {
         if (window.CarelistInlineEditor && typeof window.CarelistInlineEditor.init === 'function') {
@@ -4357,6 +4377,58 @@
       try { wantsEdit = new URLSearchParams(location.search).get('edit') === '1'; } catch (_) {}
       if (wantsEdit) loadInlineEditor(cfg);
     }).catch(function () {});
+  </script>
+  <script>
+    // 모바일·태블릿 탭 바 스크롤 스파이 — 현재 섹션 탭에 aria-current="page" (기존 활성 스타일 그대로 활용)
+    (function () {
+      const track = document.querySelector('.nav-scroll-track');
+      if (!track) return;
+      const items = Array.from(track.querySelectorAll('a[href^="#"]'))
+        .map(a => ({ a: a, section: document.getElementById(a.getAttribute('href').slice(1)) }))
+        .filter(it => it.section);
+      if (!items.length) return;
+      // 탭 순서와 실제 섹션 순서가 다른 구간(리뷰 ↔ 현장 이야기)이 있어 문서 위치 순으로 정렬
+      items.sort((x, y) => (x.section.compareDocumentPosition(y.section) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
+
+      let current = null;
+      let ticking = false;
+
+      function update() {
+        ticking = false;
+        const header = document.querySelector('.topbar');
+        const offset = (header ? header.getBoundingClientRect().height : 0) + 18;
+        const doc = document.documentElement;
+        const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+        let active = null;
+        if (atBottom) {
+          active = items[items.length - 1];
+        } else {
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].section.getBoundingClientRect().top <= offset) active = items[i];
+            else break;
+          }
+        }
+        if (active === current) return;
+        current = active;
+        items.forEach(it => {
+          if (it === active) it.a.setAttribute('aria-current', 'page');
+          else it.a.removeAttribute('aria-current');
+        });
+        if (active && track.scrollWidth > track.clientWidth) {
+          const left = active.a.offsetLeft - (track.clientWidth - active.a.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, Math.min(left, track.scrollWidth - track.clientWidth)), behavior: 'smooth' });
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('load', onScroll);
+      update();
+    })();
   </script>
 </body>
 </html>
