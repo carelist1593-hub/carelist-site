@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>케어리스트 — 광주 패브릭 가구 건식·습식 전문 케어</title>
-  <meta name="description" content="광주 전 지역 매트리스·패브릭 소파·카페트·의자 건식·습식 전문 케어. 숨고 평점 5.0(리뷰 11), 국가기술자격 4종 보유. 운영시간 07:00~22:00 (일요일 휴무). 실제 작업 사진과 가격표, Before/After, 현장 케어 스토리를 확인하세요." />
+  <meta name="description" content="광주 전 지역 매트리스·패브릭 소파·카페트·의자 건식·습식 전문 케어. 숨고 평점 5.0(리뷰 11). 운영시간 07:00~22:00 (일요일 휴무). 실제 작업 사진과 가격표, Before/After, 현장 케어 스토리를 확인하세요." />
   <meta name="theme-color" content="#0B7F6E" />
   <meta name="keywords" content="광주 매트리스 청소, 광주 소파 청소, 광주 카페트 청소, 광주 의자 청소, 패브릭 가구 청소, 건식·습식 케어, 매트리스 청소, 소파 청소, 카페트 청소, 의자 청소, 케어리스트" />
   <meta name="robots" content="index, follow" />
@@ -511,7 +511,7 @@
 
     .trust-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -519,15 +519,10 @@
       box-shadow: 0 20px 50px -34px rgba(10, 70, 58, 0.26);
     }
 
-    @media (min-width: 820px) {
-      .trust-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
     .trust-item {
-      padding: 24px 14px;
+      padding: 20px 10px;
       text-align: center;
+      min-width: 0;
     }
 
     @media (min-width: 820px) {
@@ -536,26 +531,22 @@
       }
     }
 
-    .trust-item:nth-child(even) {
+    .trust-item + .trust-item {
       border-left: 1px solid var(--line-soft);
     }
 
-    .trust-item:nth-child(n + 3) {
-      border-top: 1px solid var(--line-soft);
-    }
-
-    @media (min-width: 820px) {
-      .trust-item:nth-child(even) {
-        border-left: 1px solid var(--line-soft);
+    @media (max-width: 420px) {
+      .trust-item {
+        padding: 18px 6px;
       }
-      .trust-item:nth-child(n + 3) {
-        border-top: 0;
+      .trust-num {
+        font-size: 1.5rem;
       }
-      .trust-item:nth-child(n + 2) {
-        border-left: 1px solid var(--line-soft);
+      .trust-num.small {
+        font-size: 1.02rem;
       }
-      .trust-item:first-child {
-        border-left: 0;
+      .trust-label {
+        font-size: 0.74rem;
       }
     }
 
@@ -1912,10 +1903,6 @@
             <div class="trust-label">숨고 고용 (최근 1년 5건)</div>
           </div>
           <div class="trust-item">
-            <div class="trust-num">4종</div>
-            <div class="trust-label">국가기술자격 보유</div>
-          </div>
-          <div class="trust-item">
             <div class="trust-num small">07:00~22:00</div>
             <div class="trust-label">운영시간 · 일요일 휴무</div>
           </div>
@@ -2483,10 +2470,6 @@
               <div class="info-row">
                 <span class="info-label">출장지역</span>
                 <span class="info-val">광주광역시 전 지역 (최대 30km)<br /><span style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">동구 · 서구 · 남구 · 북구 · 광산구</span></span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">보유 자격증</span>
-                <span class="info-val" style="font-weight:600;font-size:0.86rem;">설비보전기능사 · 공조냉동기계기능사 · 지게차운전기능사 · 공조냉동기계산업기사</span>
               </div>
             </div>
 
