@@ -332,6 +332,118 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Admin tabs */
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #EBF2F0;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      max-width: 420px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab {
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .admin-tab:hover { color: var(--ink); }
+
+    .admin-tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 14px -8px rgba(11, 127, 110, 0.6);
+    }
+
+    /* Site settings form */
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .site-card-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .site-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .price-edit-head {
+      display: grid;
+      grid-template-columns: 104px 1fr 1fr;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .price-edit-head span:not(:first-child) { text-align: right; }
+
+    .price-edit-grid { display: grid; gap: 8px; }
+
+    .price-edit-row {
+      display: grid;
+      grid-template-columns: 104px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .price-edit-row .pe-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .price-edit-row .pe-input {
+      padding: 9px 10px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    @media (max-width: 420px) {
+      .price-edit-head,
+      .price-edit-row {
+        grid-template-columns: 82px 1fr 1fr;
+        gap: 6px;
+      }
+      .price-edit-row .pe-label { font-size: 0.76rem; }
+      .price-edit-row .pe-input { padding: 8px 6px; font-size: 0.86rem; }
+    }
+
+    .site-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     /* Admin list */
     .admin-list {
       display: grid;
@@ -793,7 +905,7 @@
       <!-- Supabase 로그인 화면 (mode: 'supabase'일 때만 표시) -->
       <div class="login-card" id="loginPanel" hidden>
         <h2>관리자 로그인</h2>
-        <p>Supabase에 등록한 관리자 이메일과 비밀번호로 로그인하면 글·사진을 실제 홈페이지에 바로 올릴 수 있어요.</p>
+        <p>Supabase에 등록한 관리자 이메일과 비밀번호로 로그인하면 글·사진을 실제 홈페이지에 바로 올릴 수 있어요. 관리자 계정은 Supabase에서 직접 만든 이메일 1개만 사용하며, 회원가입은 없어요.</p>
         <div class="field">
           <label for="loginEmail">이메일</label>
           <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="admin@example.com" />
@@ -807,15 +919,88 @@
       </div>
 
       <div id="adminPanel" hidden>
-        <div class="admin-toolbar">
-          <button type="button" class="btn btn-primary" id="newPostBtn">＋ 새 글 작성</button>
-          <button type="button" class="btn btn-secondary" id="exportBtn">posts.json 내보내기</button>
-          <button type="button" class="btn btn-ghost" id="resetBtn">미리보기 초기화</button>
-          <button type="button" class="btn btn-ghost" id="logoutBtn" hidden>로그아웃</button>
+        <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
+          <button type="button" class="admin-tab" role="tab" aria-selected="true" data-tab="board">게시판 관리</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="site">홈페이지 설정</button>
         </div>
-        <div class="admin-summary" id="adminSummary"></div>
-        <div class="admin-list" id="adminList"></div>
-        <div class="board-state" id="adminState" hidden></div>
+
+        <div id="boardTabPanel">
+          <div class="admin-toolbar">
+            <button type="button" class="btn btn-primary" id="newPostBtn">＋ 새 글 작성</button>
+            <button type="button" class="btn btn-secondary" id="exportBtn">posts.json 내보내기</button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">미리보기 초기화</button>
+            <button type="button" class="btn btn-ghost" id="logoutBtn" hidden>로그아웃</button>
+          </div>
+          <div class="admin-summary" id="adminSummary"></div>
+          <div class="admin-list" id="adminList"></div>
+          <div class="board-state" id="adminState" hidden></div>
+        </div>
+
+        <form id="siteTabPanel" hidden novalidate>
+          <div class="site-card">
+            <h3 class="site-card-title">홈페이지 첫 화면 문구</h3>
+            <p class="site-note" id="siteModeNote">여기서 바꾼 값은 이 기기의 브라우저에만 임시로 저장돼요. 실제 홈페이지에는 아직 반영되지 않습니다. “site-config.json 내보내기”로 파일을 저장해 피클에게 보내주시면 홈페이지에 반영해 드려요.</p>
+            <div class="field">
+              <label for="sHeroTitle">히어로 헤드라인</label>
+              <textarea id="sHeroTitle" class="textarea" rows="2"></textarea>
+              <p class="hint">줄바꿈으로 두 줄까지 적을 수 있어요. 마지막 줄은 민트 강조 색으로 보여요.</p>
+            </div>
+            <div class="field">
+              <label for="sHeroDesc">히어로 부제 설명</label>
+              <textarea id="sHeroDesc" class="textarea" rows="3"></textarea>
+              <p class="hint">줄바꿈은 홈페이지에서 줄 나눔으로 보여요.</p>
+            </div>
+          </div>
+
+          <div class="site-card">
+            <h3 class="site-card-title">운영 정보 · 연락처</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="sHours">운영시간</label>
+                <input id="sHours" class="input" type="text" placeholder="07:00~22:00" />
+              </div>
+              <div class="field">
+                <label for="sHoursNote">운영시간 안내</label>
+                <input id="sHoursNote" class="input" type="text" placeholder="상황에 따라 더 이른·늦은 시간 조율 가능 · 일요일 휴무" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sPhone">전화번호</label>
+                <input id="sPhone" class="input" type="tel" placeholder="010-5642-3554" />
+              </div>
+              <div class="field">
+                <label for="sSafePhone">네이버 안심번호</label>
+                <input id="sSafePhone" class="input" type="tel" placeholder="0507-1367-3554" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="sInstagram">인스타그램 핸들</label>
+              <input id="sInstagram" class="input" type="text" placeholder="@care__list" />
+            </div>
+            <div class="field">
+              <label for="sWetNotice">반복 습식 유의문구</label>
+              <textarea id="sWetNotice" class="textarea" rows="2"></textarea>
+              <p class="hint">가격표 아래와 FAQ 안내에 들어가는 문구예요.</p>
+            </div>
+          </div>
+
+          <div class="site-card">
+            <h3 class="site-card-title">주요 가격표 (원)</h3>
+            <p class="site-note">매트리스 · 소파의 건식/습식 금액을 바꾸면 홈페이지 가격표와 현장 견적 계산기에 함께 반영돼요.</p>
+            <div class="price-edit-head"><span>매트리스</span><span>건식</span><span>습식</span></div>
+            <div class="price-edit-grid" id="sPriceMattress"></div>
+            <div class="price-edit-head" style="margin-top:10px;"><span>소파</span><span>건식</span><span>습식</span></div>
+            <div class="price-edit-grid" id="sPriceSofa"></div>
+          </div>
+
+          <div class="form-error" id="siteError" hidden></div>
+          <div class="site-actions">
+            <button type="submit" class="btn btn-primary" id="siteSaveBtn">설정 저장</button>
+            <button type="button" class="btn btn-secondary" id="siteExportBtn">site-config.json 내보내기</button>
+            <button type="button" class="btn btn-ghost" id="siteResetBtn">설정 초기화</button>
+          </div>
+        </form>
       </div>
     </div>
   </main>
@@ -897,6 +1082,7 @@
 
   <script src="board-config.js"></script>
   <script src="posts-data.js"></script>
+  <script src="site-config.js"></script>
   <script>
   (function () {
     'use strict';
@@ -908,6 +1094,7 @@
     var BUCKET = CFG.storageBucket || 'post-images';
 
     var PREVIEW_KEY = 'carelist_board_preview_v1';
+    var SITE_PREVIEW_KEY = 'carelist_site_preview_v1';
     var SESSION_KEY = 'carelist_admin_session_v1';
     var CATEGORY_BADGE = { '작업 후기': 'badge-work', '공지사항': 'badge-notice', '청소 팁': 'badge-tip' };
 
@@ -919,7 +1106,12 @@
       editorImages: [],   // [{ kind: 'url' | 'data' | 'file', src, blob?, name? }]
       editingId: null,
       saving: false,
-      loaded: false
+      loaded: false,
+      site: null,
+      baseSite: null,
+      hasSitePreview: false,
+      siteSaving: false,
+      activeTab: 'board'
     };
 
     function $(id) { return document.getElementById(id); }
@@ -963,8 +1155,26 @@
       confirmMsg: $('confirmMsg'),
       confirmCancel: $('confirmCancel'),
       confirmOk: $('confirmOk'),
-      toast: $('toast')
+      toast: $('toast'),
+      boardTabPanel: $('boardTabPanel'),
+      siteTabPanel: $('siteTabPanel'),
+      siteModeNote: $('siteModeNote'),
+      sHeroTitle: $('sHeroTitle'),
+      sHeroDesc: $('sHeroDesc'),
+      sHours: $('sHours'),
+      sHoursNote: $('sHoursNote'),
+      sPhone: $('sPhone'),
+      sSafePhone: $('sSafePhone'),
+      sInstagram: $('sInstagram'),
+      sWetNotice: $('sWetNotice'),
+      sPriceMattress: $('sPriceMattress'),
+      sPriceSofa: $('sPriceSofa'),
+      siteError: $('siteError'),
+      siteSaveBtn: $('siteSaveBtn'),
+      siteExportBtn: $('siteExportBtn'),
+      siteResetBtn: $('siteResetBtn')
     };
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.admin-tab'));
 
     /* ---------- helpers ---------- */
     function esc(value) {
@@ -1254,6 +1464,9 @@
         el.exportBtn.hidden = true;
         el.resetBtn.hidden = true;
         el.logoutBtn.hidden = false;
+        el.siteExportBtn.hidden = true;
+        el.siteResetBtn.hidden = true;
+        el.siteModeNote.textContent = '여기서 바꾼 값은 Supabase site_settings(관리자만 수정 가능)에 저장되고, 홈페이지에 바로 반영돼요.';
       } else {
         el.modePill.textContent = '미리보기 모드';
         el.modePill.classList.remove('live');
@@ -1261,6 +1474,9 @@
         el.exportBtn.hidden = false;
         el.resetBtn.hidden = false;
         el.logoutBtn.hidden = true;
+        el.siteExportBtn.hidden = false;
+        el.siteResetBtn.hidden = false;
+        el.siteModeNote.textContent = '여기서 바꾼 값은 이 기기의 브라우저에만 임시로 저장돼요. 실제 홈페이지에는 아직 반영되지 않습니다. “site-config.json 내보내기”로 파일을 저장해 피클에게 보내주시면 홈페이지에 반영해 드려요.';
       }
     }
 
@@ -1269,6 +1485,234 @@
         ? '사진은 자동으로 가볍게(최대 1280px JPEG) 줄여 Supabase Storage(버킷: ' + BUCKET + ')에 올라가요.'
         : '사진은 자동으로 가볍게(최대 1280px JPEG) 줄여 이 기기에만 임시로 저장해요.';
     }
+
+    /* ---------- 홈페이지 설정 (site-config.json / Supabase site_settings) ---------- */
+    var DEFAULT_SITE_CONFIG = {
+      id: 'main',
+      heroTitle: '당신의 가구를\n새것처럼, 건강하게!',
+      heroDesc: '매트리스 · 소파 · 카페트 · 의자 건식·습식 전문 케어.\n박찬영 대표가 상담부터 시공·건조 안내까지 꼼꼼하게 직접 관리합니다.',
+      hours: '07:00~22:00',
+      hoursNote: '상황에 따라 더 이른·늦은 시간 조율 가능 · 일요일 휴무',
+      phone: '010-5642-3554',
+      safePhone: '0507-1367-3554',
+      instagram: '@care__list',
+      wetRepeatNotice: '오염·얼룩이 심한 경우 반복 습식 작업으로 작업 시간과 추가 비용이 발생할 수 있습니다.',
+      prices: {
+        mattress: [
+          { key: 'S', label: 'S 싱글', dry: 50000, wet: 90000 },
+          { key: 'SS', label: 'SS 슈퍼싱글', dry: 50000, wet: 90000 },
+          { key: 'D', label: 'D 더블', dry: 60000, wet: 100000 },
+          { key: 'Q', label: 'Q 퀸', dry: 60000, wet: 100000 },
+          { key: 'K', label: 'K 킹', dry: 70000, wet: 110000 },
+          { key: 'LK', label: 'LK 라지킹', dry: 70000, wet: 120000 },
+          { key: 'F', label: 'F 패밀리', dry: 80000, wet: 130000 }
+        ],
+        sofa: [
+          { key: '2인', label: '2인 (~140cm)', dry: 50000, wet: 70000 },
+          { key: '3인', label: '3인 (~200cm)', dry: 50000, wet: 90000 },
+          { key: '4인', label: '4인 (~260cm)', dry: 60000, wet: 100000 },
+          { key: '5인', label: '5인 (~320cm)', dry: 70000, wet: 140000 },
+          { key: '6인', label: '6인 (~380cm)', dry: 80000, wet: 170000 }
+        ]
+      },
+      updatedAt: '2026-12-23'
+    };
+
+    function cloneData(v) { return JSON.parse(JSON.stringify(v)); }
+
+    function normalizeSiteConfig(raw) {
+      var base = cloneData(DEFAULT_SITE_CONFIG);
+      if (!raw || typeof raw !== 'object') return base;
+      ['heroTitle', 'heroDesc', 'hours', 'hoursNote', 'phone', 'safePhone', 'instagram', 'wetRepeatNotice'].forEach(function (k) {
+        if (typeof raw[k] === 'string') base[k] = raw[k];
+      });
+      if (raw.prices && typeof raw.prices === 'object') {
+        ['mattress', 'sofa'].forEach(function (cat) {
+          if (!Array.isArray(raw.prices[cat])) return;
+          base.prices[cat] = base.prices[cat].map(function (def) {
+            var found = raw.prices[cat].filter(function (r) { return r && r.key === def.key; })[0];
+            if (!found) return def;
+            var dry = Number(found.dry), wet = Number(found.wet);
+            return {
+              key: def.key,
+              label: typeof found.label === 'string' && found.label ? found.label : def.label,
+              dry: isFinite(dry) && dry >= 0 ? dry : def.dry,
+              wet: isFinite(wet) && wet >= 0 ? wet : def.wet
+            };
+          });
+        });
+      }
+      if (typeof raw.updatedAt === 'string' && raw.updatedAt) base.updatedAt = raw.updatedAt;
+      return base;
+    }
+
+    function loadBaseSiteConfig() {
+      return fetch('./site-config.json', { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) throw new Error('site-config.json ' + res.status);
+        return res.json();
+      }).then(function (data) {
+        return normalizeSiteConfig(data);
+      }).catch(function () {
+        return normalizeSiteConfig(window.CARELIST_SITE_CONFIG || null);
+      });
+    }
+
+    function renderPriceEditors(cfg) {
+      ['mattress', 'sofa'].forEach(function (cat) {
+        var host = cat === 'mattress' ? el.sPriceMattress : el.sPriceSofa;
+        if (!host) return;
+        host.innerHTML = (cfg.prices[cat] || []).map(function (r) {
+          return '<div class="price-edit-row">' +
+            '<span class="pe-label">' + esc(r.label) + '</span>' +
+            '<input class="input pe-input" type="number" inputmode="numeric" min="0" step="1000" data-cat="' + cat + '" data-key="' + esc(r.key) + '" data-kind="dry" aria-label="' + esc(r.label) + ' 건식" value="' + esc(r.dry) + '" />' +
+            '<input class="input pe-input" type="number" inputmode="numeric" min="0" step="1000" data-cat="' + cat + '" data-key="' + esc(r.key) + '" data-kind="wet" aria-label="' + esc(r.label) + ' 습식" value="' + esc(r.wet) + '" />' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    function renderSiteForm(cfg) {
+      if (!cfg) return;
+      el.sHeroTitle.value = cfg.heroTitle || '';
+      el.sHeroDesc.value = cfg.heroDesc || '';
+      el.sHours.value = cfg.hours || '';
+      el.sHoursNote.value = cfg.hoursNote || '';
+      el.sPhone.value = cfg.phone || '';
+      el.sSafePhone.value = cfg.safePhone || '';
+      el.sInstagram.value = cfg.instagram || '';
+      el.sWetNotice.value = cfg.wetRepeatNotice || '';
+      renderPriceEditors(cfg);
+      showSiteError('');
+    }
+
+    function showSiteError(message) {
+      if (!message) { el.siteError.hidden = true; el.siteError.textContent = ''; return; }
+      el.siteError.textContent = message;
+      el.siteError.hidden = false;
+      try { el.siteError.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+    }
+
+    function collectSiteForm() {
+      var base = cloneData(state.site || state.baseSite || DEFAULT_SITE_CONFIG);
+      base.heroTitle = el.sHeroTitle.value.trim();
+      base.heroDesc = el.sHeroDesc.value.trim();
+      base.hours = el.sHours.value.trim();
+      base.hoursNote = el.sHoursNote.value.trim();
+      base.phone = el.sPhone.value.trim();
+      base.safePhone = el.sSafePhone.value.trim();
+      var ig = el.sInstagram.value.trim();
+      if (ig && ig.charAt(0) !== '@') ig = '@' + ig;
+      base.instagram = ig;
+      base.wetRepeatNotice = el.sWetNotice.value.trim();
+
+      var errors = [];
+      if (!base.heroTitle) errors.push('히어로 헤드라인');
+      if (!base.hours) errors.push('운영시간');
+      if (!base.phone) errors.push('전화번호');
+
+      Array.prototype.slice.call(el.siteTabPanel.querySelectorAll('.pe-input')).forEach(function (inp) {
+        var cat = inp.getAttribute('data-cat'), key = inp.getAttribute('data-key'), kind = inp.getAttribute('data-kind');
+        var row = (base.prices[cat] || []).filter(function (r) { return r.key === key; })[0];
+        if (!row) return;
+        var v = Number(String(inp.value).replace(/[^0-9]/g, ''));
+        if (!isFinite(v) || v <= 0) {
+          errors.push((row.label || key) + ' ' + (kind === 'dry' ? '건식' : '습식'));
+        } else {
+          row[kind] = v;
+        }
+      });
+      return { cfg: base, errors: errors };
+    }
+
+    async function handleSiteSubmit(e) {
+      e.preventDefault();
+      if (state.siteSaving) return;
+      var res = collectSiteForm();
+      if (res.errors.length) {
+        showSiteError('값을 확인해 주세요: ' + res.errors.join(', '));
+        return;
+      }
+      showSiteError('');
+      var cfg = res.cfg;
+      cfg.id = 'main';
+      cfg.updatedAt = todayStr();
+
+      state.siteSaving = true;
+      el.siteSaveBtn.disabled = true;
+      var label = el.siteSaveBtn.textContent;
+      el.siteSaveBtn.textContent = '저장 중…';
+      try {
+        if (USE_SUPABASE) {
+          var resp = await sbFetch('/rest/v1/site_settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+            body: JSON.stringify({ id: 'main', data: cfg, updated_at: new Date().toISOString() })
+          });
+          if (!resp.ok) {
+            var t = await resp.text();
+            throw new Error('설정을 저장하지 못했어요. (' + resp.status + ') ' + t.slice(0, 140));
+          }
+          state.site = cfg;
+          renderSiteForm(cfg);
+          toast('저장했어요. 홈페이지에 바로 반영돼요.');
+        } else {
+          try {
+            localStorage.setItem(SITE_PREVIEW_KEY, JSON.stringify(cfg));
+          } catch (err) {
+            throw new Error('이 기기의 임시 저장 공간이 부족해 설정을 저장하지 못했어요.');
+          }
+          state.site = cfg;
+          state.hasSitePreview = true;
+          renderSiteForm(cfg);
+          toast('미리보기에 저장했어요. 이 기기의 브라우저에만 임시로 저장된 상태예요.');
+        }
+      } catch (err) {
+        showSiteError(err && err.message ? err.message : '설정을 저장하지 못했어요.');
+      } finally {
+        state.siteSaving = false;
+        el.siteSaveBtn.disabled = false;
+        el.siteSaveBtn.textContent = label;
+      }
+    }
+
+    function exportSiteConfig() {
+      try {
+        var res = collectSiteForm();
+        var cfg = res.errors.length ? cloneData(state.site || state.baseSite || DEFAULT_SITE_CONFIG) : res.cfg;
+        cfg.id = 'main';
+        var blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'site-config.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        toast('site-config.json 파일을 저장했어요. 이 파일을 피클에게 보내주시면 홈페이지에 반영해 드려요.');
+      } catch (err) {
+        toast('내보내기를 하지 못했어요. 브라우저를 바꿔 다시 시도해 주세요.');
+      }
+    }
+
+    function setActiveTab(tab) {
+      state.activeTab = tab === 'site' ? 'site' : 'board';
+      tabButtons.forEach(function (b) {
+        b.setAttribute('aria-selected', b.getAttribute('data-tab') === state.activeTab ? 'true' : 'false');
+      });
+      el.boardTabPanel.hidden = state.activeTab !== 'board';
+      el.siteTabPanel.hidden = state.activeTab !== 'site';
+    }
+
+    async function sbLoadSiteSettings() {
+      var res = await sbFetch('/rest/v1/site_settings?id=eq.main&select=*');
+      if (!res.ok) throw new Error('설정을 불러오지 못했어요. (' + res.status + ')');
+      var rows = await res.json();
+      var data = rows && rows[0] && rows[0].data;
+      if (data && typeof data === 'object' && Object.keys(data).length) return normalizeSiteConfig(data);
+      return await loadBaseSiteConfig();
+    }
+
 
     function renderList() {
       if (!state.loaded) return;
@@ -1679,6 +2123,27 @@
 
     el.exportBtn.addEventListener('click', exportPosts);
 
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { setActiveTab(btn.getAttribute('data-tab')); });
+    });
+
+    el.siteTabPanel.addEventListener('submit', handleSiteSubmit);
+    el.siteExportBtn.addEventListener('click', exportSiteConfig);
+    el.siteResetBtn.addEventListener('click', async function () {
+      var ok = await askConfirm({
+        title: '설정 미리보기를 처음 상태로 되돌릴까요?',
+        message: '이 기기에 임시 저장된 설정 수정본이 사라지고, site-config.json에 들어 있는 원래 값으로 돌아가요.',
+        okText: '초기화',
+        danger: true
+      });
+      if (!ok) return;
+      try { localStorage.removeItem(SITE_PREVIEW_KEY); } catch (_) {}
+      state.site = cloneData(state.baseSite || DEFAULT_SITE_CONFIG);
+      state.hasSitePreview = false;
+      renderSiteForm(state.site);
+      toast('설정 미리보기를 처음 상태로 되돌렸어요.');
+    });
+
     el.resetBtn.addEventListener('click', async function () {
       var ok = await askConfirm({
         title: '미리보기를 처음 상태로 되돌릴까요?',
@@ -1749,6 +2214,13 @@
       } catch (err) {
         el.adminState.innerHTML = '<strong>게시글을 불러오지 못했어요.</strong>' + esc(err.message || '') + '<br />잠시 후 다시 로그인해 주세요.';
       }
+      try {
+        state.site = await sbLoadSiteSettings();
+        renderSiteForm(state.site);
+      } catch (err2) {
+        state.site = normalizeSiteConfig(window.CARELIST_SITE_CONFIG || null);
+        renderSiteForm(state.site);
+      }
     }
 
     /* ---------- init ---------- */
@@ -1784,6 +2256,22 @@
         if (!state.hasPreview) state.posts = state.basePosts.slice();
         state.loaded = true;
         renderList();
+      });
+      loadBaseSiteConfig().then(function (base) {
+        state.baseSite = base;
+        var storedSite = null;
+        try { storedSite = localStorage.getItem(SITE_PREVIEW_KEY); } catch (_) {}
+        if (storedSite) {
+          try {
+            var parsedSite = JSON.parse(storedSite);
+            if (parsedSite && typeof parsedSite === 'object') {
+              state.site = normalizeSiteConfig(parsedSite);
+              state.hasSitePreview = true;
+            }
+          } catch (_) {}
+        }
+        if (!state.hasSitePreview) state.site = cloneData(base);
+        renderSiteForm(state.site);
       });
     }
   })();
