@@ -1476,15 +1476,31 @@
     }
 
     @media (min-width: 880px) {
+      /* PC: 영상 위 + 설명 아래 수직 중앙 정렬 — 스테이지·활성 영상을 큼직하게 */
       .video-carousel {
-        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-        align-items: center;
-        gap: 52px;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 26px;
       }
 
       .video-stage {
-        max-width: none;
-        margin: 0;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .video-copy {
+        max-width: 660px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .video-copy h3 {
+        font-size: 1.5rem;
+      }
+
+      .video-tags {
+        justify-content: center;
       }
     }
 
@@ -1525,13 +1541,32 @@
 
     @media (min-width: 880px) {
       .video-track {
-        /* 데스크톱(스테이지 400px, 슬라이드 320px): 좌우 (400-320)/2 = 40px */
-        padding-left: calc((100% - 320px) / 2);
-        padding-right: calc((100% - 320px) / 2);
+        gap: 20px;
+        /* PC(스테이지 최대 680px, 활성 영상 400px): 좌우 (680-400)/2 = 140px → 양옆 120px peek */
+        padding-left: calc((100% - 400px) / 2);
+        padding-right: calc((100% - 400px) / 2);
       }
 
       .video-slide {
-        flex-basis: 320px;
+        flex-basis: 400px;
+      }
+
+      .video-nav {
+        width: 42px;
+        height: 42px;
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .video-track {
+        /* 넓은 화면에서는 활성 영상 440px */
+        padding-left: calc((100% - 440px) / 2);
+        padding-right: calc((100% - 440px) / 2);
+      }
+
+      .video-slide {
+        flex-basis: 440px;
       }
     }
 
