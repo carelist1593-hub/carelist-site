@@ -670,6 +670,31 @@
 
     /* 광주 5개 구 인터랙티브 SVG — 2층 레이어(아래: 구 polygon / 위: 지시선·점·라벨 고정)
        호버된 구의 polygon만 살짝 확대·강조하고, 지시선·점·라벨은 항상 맨 위층에 남아 절대 가려지지 않음 */
+
+    /* 지도(SVG 자체 포함)와 그 내부 어디를 클릭·탭·포커스해도
+       브라우저 기본 포커스 사각 테두리/탭 하이라이트/텍스트 선택 박스가 그려지지 않게 차단 */
+    .gj-map,
+    .gj-map * {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      box-shadow: none;
+    }
+
+    .gj-map:focus,
+    .gj-map:focus-visible,
+    .gj-map:active,
+    .gj-map .gj-poly:focus,
+    .gj-map .gj-poly:focus-visible,
+    .gj-map .gj-overlay:focus,
+    .gj-map .gj-overlay:focus-visible,
+    .gj-map .gj-overlay:active {
+      outline: none !important;
+      box-shadow: none;
+    }
+
     .gj-map .gj-outline polygon {
       fill: #BCDAD6;
       stroke: #BCDAD6;
@@ -686,6 +711,7 @@
     .gj-map .gj-overlay {
       cursor: pointer;
       outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .gj-map .gj-poly .gj-shape {
@@ -4080,25 +4106,65 @@
         return el ? el.getAttribute('data-district') : null;
       };
 
-      map.addEventListener('pointerover', e => {
+      // Chromium/Blink은 SVG 요소(svg·g)에 focusin/focusout 리스너가 직접 달리면 그 SVG를
+      // 포커스 가능하게 만들어, 지도 영역을 클릭·탭하면 <svg>가 포커스를 받아 검은 사각
+      // 포커스 테두리가 그려진다. 그래서 모든 리스너는 바깥 <figure>에 달고 버블링으로 받는다.
+      // (HTML 요소는 리스너가 있어도 포커스 가능해지지 않음)
+      const host = map.parentElement || map;
+
+      let pointerType = '';
+      let pointerFocus = false;
+      let pointerFocusTimer = 0;
+
+      host.addEventListener('pointerdown', e => {
+        pointerType = e.pointerType || 'mouse';
+        pointerFocus = true;
+        window.clearTimeout(pointerFocusTimer);
+        pointerFocusTimer = window.setTimeout(() => { pointerFocus = false; }, 500);
+      });
+      host.addEventListener('pointerover', e => {
+        if (!map.contains(e.target)) return;
         const d = districtOf(e.target);
         if (d) setHot(d);
       });
-      map.addEventListener('pointerout', e => {
+      host.addEventListener('pointerout', e => {
+        if (!map.contains(e.target)) return;
         const from = districtOf(e.target);
         if (!from) return;
         const to = districtOf(e.relatedTarget);
         setHot(to || null);
       });
-      map.addEventListener('pointerleave', () => setHot(null));
-      map.addEventListener('focusin', e => {
+      host.addEventListener('pointerleave', () => setHot(null));
+      host.addEventListener('focusin', e => {
+        if (!map.contains(e.target)) return;
         const d = districtOf(e.target);
+        // 포인터 클릭·탭으로 잡힌 포커스는 즉시 해제 — 일부 Android WebView/Chrome이
+        // SVG <g> 포커스에 사각 테두리를 그려도 남지 않게. 키보드 Tab 포커스는 그대로 유지.
+        if (pointerFocus && e.target && typeof e.target.blur === 'function') {
+          pointerFocus = false;
+          e.target.blur();
+          if (d) setHot(d);
+          return;
+        }
         if (d) setHot(d);
       });
-      map.addEventListener('focusout', e => {
+      host.addEventListener('focusout', e => {
+        if (!map.contains(e.target)) return;
         const to = districtOf(e.relatedTarget);
         if (!to) setHot(null);
       });
+      document.addEventListener('keydown', () => { pointerFocus = false; }, true);
+
+      // 모바일 탭: 탭한 구를 is-hot으로 유지하고, 지도 바깥을 탭하면 해제
+      host.addEventListener('click', e => {
+        if (pointerType !== 'touch' && pointerType !== 'pen') return;
+        const d = districtOf(e.target);
+        if (d) setHot(d);
+      });
+      document.addEventListener('pointerdown', e => {
+        const pt = e.pointerType || '';
+        if ((pt === 'touch' || pt === 'pen') && !map.contains(e.target)) setHot(null);
+      }, { passive: true });
     })();
 
     // FAQ
